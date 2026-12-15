@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vương Quốc Toán Học Lớp 2 — Học Mà Chơi, Giỏi Toán Mỗi Ngày</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦉</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Thanh điều hướng trên cùng -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="homeLogoBtn" class="brand-btn" title="Về trang chủ">
+        <span class="brand-icon" aria-hidden="true">🦉</span>
+        <span class="brand-text">
+          <strong>Vương Quốc Toán 2</strong>
+          <small>Vui học mỗi ngày</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-stats">
+      <div class="stat-pill level-pill" title="Cấp độ & Điểm kinh nghiệm">
+        <span class="pill-emoji" id="heroAvatarMini">🦁</span>
+        <div class="level-info">
+          <div class="level-label">
+            <span id="playerNameDisplay">Bé Minh</span>
+            <strong id="levelDisplay">Cấp 1</strong>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="xpBarFill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-pill star-pill" title="Tổng số ngôi sao tích lũy">
+        <span>⭐</span>
+        <strong id="totalStarsDisplay">0</strong>
+      </div>
+
+      <div class="stat-pill streak-pill" title="Chuỗi ngày học liên tiếp">
+        <span>🔥</span>
+        <strong id="dailyStreakDisplay">1 ngày</strong>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="soundToggleBtn" class="icon-btn" title="Bật/Tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
+      <button id="parentBtn" class="icon-btn" title="Bảng cho phụ huynh" aria-label="Bảng cho phụ huynh">👨‍👩‍👧</button>
+      <button id="profileBtn" class="icon-btn" title="Hồ sơ & Thống kê học tập" aria-label="Hồ sơ và thống kê">📊</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- MÀN HÌNH CHÍNH (DASHBOARD) -->
+    <section id="homeView" class="view active">
+      <!-- Banner chào mừng + Nhiệm vụ hàng ngày -->
+      <section class="hero-banner">
+        <div class="hero-copy">
+          <div class="greeting-badge" id="greetingBadge">Chào buổi sáng, nhà thám hiểm nhí! ✨</div>
+          <h1>Cùng chinh phục <span class="highlight">Toán Lớp 2</span> thật vui!</h1>
+          <p>Luyện tập tính nhẩm siêu nhanh, giải toán đố thông minh, đánh bại Quái Vật Toán Học và sưu tầm trọn bộ huy hiệu!</p>
+          <div class="hero-quick-actions">
+            <button id="quickAdventureBtn" class="btn btn-primary btn-lg">
+              <span>⚔️</span> Vào Đấu Trường Ngay
+            </button>
+            <button id="reviewMistakesBtn" class="btn btn-warning btn-lg hidden">
+              <span>🛠️</span> Ôn Câu Làm Sai (<span id="mistakeCountBadge">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="daily-quest-card">
+          <div class="quest-header">
+            <span class="quest-icon">🎯</span>
+            <div>
+              <h3>Nhiệm Vụ Hôm Nay</h3>
+              <small id="questSubtitle">Hoàn thành 10 câu hỏi đúng</small>
+            </div>
+          </div>
+          <div class="quest-progress-wrap">
+            <div class="quest-progress-bar">
+              <div class="quest-progress-fill" id="dailyQuestFill" style="width: 0%"></div>
+            </div>
+            <span class="quest-progress-text" id="dailyQuestText">0 / 10</span>
+          </div>
+          <div class="quest-reward" id="dailyQuestReward">Phần thưởng: +50 ⭐ &amp; Huy hiệu Chăm Chỉ</div>
+        </div>
+      </section>
+
+      <!-- Học nhẹ nhàng mỗi ngày -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>💚 Học Nhẹ Nhàng Mỗi Ngày</h2>
+          <span class="section-tip">Một bước nhỏ mỗi ngày, tiến bộ thật sự!</span>
+        </div>
+        <div class="coach-grid">
+          <article class="coach-card coach-micro">
+            <div class="mode-emoji">🌱</div>
+            <h3>Buổi Học Nhỏ 5 Phút</h3>
+            <p id="microPlanText">5 câu · khoảng 5 phút</p>
+            <button id="startMicroCard" class="btn btn-tower">Bắt đầu nhẹ nhàng →</button>
+          </article>
+
+          <article class="coach-card coach-gentle">
+            <div class="mode-emoji">🧘</div>
+            <h3>Chế Độ Không Áp Lực</h3>
+            <p id="gentleStatusText"></p>
+            <button id="gentleToggleBtn" class="btn btn-ghost gentle-toggle" aria-pressed="true">Đang bật</button>
+          </article>
+
+          <article class="coach-card coach-confidence">
+            <div class="mode-emoji">💪</div>
+            <h3>Tự Tin Toán Học</h3>
+            <p id="confidenceSummary"></p>
+            <button id="openParentFromHomeBtn" class="btn btn-ghost">Bảng cho phụ huynh</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Các chế độ chơi -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>🎮 Chọn Chế Độ Chơi</h2>
+          <span class="section-tip">Mỗi chế độ là một cuộc phiêu lưu khác nhau!</span>
+        </div>
+        <div class="modes-grid">
+          <article class="mode-card mode-practice" data-mode="practice">
+            <div class="mode-badge">Học Chắc Kiến Thức</div>
+            <div class="mode-emoji">📚</div>
+            <h3>Khám Phá Chủ Đề</h3>
+            <p>Luyện tập từng dạng bài Toán lớp 2, có <strong>gợi ý từng bước</strong> và bảng nháp trực quan.</p>
+            <div class="mode-footer">
+              <span>Chọn chủ đề bên dưới</span>
+              <span class="arrow">↓</span>
+            </div>
+          </article>
+
+          <article class="mode-card mode-battle" id="startBattleCard">
+            <div class="mode-badge">Phiêu Lưu RPG</div>
+            <div class="mode-emoji">🐉</div>
+            <h3>Đấu Trường Quái Vật</h3>
+            <p>Trả lời đúng để tung tuyệt chiêu, tạo chuỗi <strong>Combo x3</strong> đánh bại Boss Toán Học!</p>
+            <button class="btn btn-battle">Chiến Đấu Ngay →</button>
+          </article>
+
+          <article class="mode-card mode-speed" id="startSpeedCard">
+            <div class="mode-badge">Phản Xạ Nhanh</div>
+            <div class="mode-emoji">⚡</div>
+            <h3>Thử Thách 60 Giây</h3>
+            <p>Tính nhẩm tốc độ cao trong 60 giây! Kỷ lục hiện tại: <strong id="speedBestScore">0</strong> điểm.</p>
+            <button class="btn btn-speed">Chạy Đua Tốc Độ →</button>
+          </article>
+          <article class="mode-card mode-tower" id="startTowerCard">
+            <div class="mode-badge">Thử Thách 10 Tầng</div>
+            <div class="mode-emoji">🗼</div>
+            <h3>Leo Tháp Trí Tuệ</h3>
+            <p>30 câu hỏi nhiều chủ đề, độ khó tăng dần qua từng tầng. Không giới hạn thời gian — cứ bình tĩnh suy nghĩ!</p>
+            <button class="btn btn-tower">Bắt Đầu Leo Tháp →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Chọn độ khó mặc định cho luyện tập -->
+      <section class="section-block">
+        <div class="section-header topic-header-row">
+          <div>
+            <h2>🗺️ Bản Đồ 8 Chủ Đề Toán Lớp 2</h2>
+            <span class="section-tip">Theo chuẩn chương trình GDPT 2018 (Kết nối tri thức / Chân trời / Cánh diều)</span>
+          </div>
+          <div class="difficulty-selector" role="group" aria-label="Chọn độ khó">
+            <span class="diff-label">Độ khó:</span>
+            <button class="diff-btn active" data-diff="easy">🌱 Cơ bản</button>
+            <button class="diff-btn" data-diff="medium">🚀 Nâng cao</button>
+            <button class="diff-btn" data-diff="hard">👑 Siêu sao</button>
+            <button class="diff-btn" data-diff="expert">🧠 Thiên tài</button>
+          </div>
+        </div>
+
+        <div id="topicsGrid" class="topics-grid">
+          <!-- Render bằng JS -->
+        </div>
+      </section>
+
+      <!-- Tủ huy hiệu -->
+      <section class="section-block">
+        <div class="section-header">
+          <h2>🏆 Tủ Huy Hiệu Thành Tích</h2>
+          <span class="section-tip" id="badgeProgressText">Đã mở khóa 0 / 16 huy hiệu</span>
+        </div>
+        <div id="badgesGrid" class="badges-grid">
+          <!-- Render bằng JS -->
+        </div>
+      </section>
+    </section>
+
+    <!-- MÀN HÌNH LÀM BÀI / CHƠI GAME -->
+    <section id="playView" class="view">
+      <div class="play-topbar">
+        <button id="exitPlayBtn" class="btn btn-ghost">← Quay lại</button>
+
+        <div class="play-status-center">
+          <span id="playModeTitle" class="play-mode-pill">📚 Luyện Tập</span>
+          <div id="progressWrap" class="progress-wrap">
+            <div class="progress-track">
+              <div id="sessionProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="sessionProgressText">Câu 1 / 10</span>
+          </div>
+          <div id="timerWrap" class="timer-wrap hidden">
+            <span>⏱️</span>
+            <strong id="timerText">60s</strong>
+          </div>
+        </div>
+
+        <div class="play-status-right">
+          <div id="comboBadge" class="combo-badge hidden">🔥 Combo x2</div>
+          <div class="session-stars">⭐ +<strong id="sessionStarsText">0</strong></div>
+          <button id="toggleScratchpadBtn" class="btn btn-outline-sm" title="Mở hoặc đóng bảng nháp vẽ tay">✏️ Bảng Nháp</button>
+        </div>
+      </div>
+
+      <!-- Khung Đấu Trường Quái Vật (chỉ hiện ở chế độ Battle) -->
+      <div id="battleArena" class="battle-arena hidden">
+        <div class="combatant hero-side">
+          <div class="combatant-avatar" id="battleHeroAvatar">🦁</div>
+          <div class="combatant-info">
+            <div class="combatant-name" id="battleHeroName">Bé Minh</div>
+            <div class="hp-track">
+              <div class="hp-fill hero-hp" id="heroHpFill" style="width: 100%"></div>
+            </div>
+            <small id="heroHpText">HP: 100 / 100</small>
+          </div>
+        </div>
+
+        <div class="battle-vs">
+          <span class="vs-spark">⚡ VS ⚡</span>
+          <small id="battleStageText">Ải 1: Rừng Phép Cộng</small>
+        </div>
+
+        <div class="combatant monster-side">
+          <div class="combatant-info align-right">
+            <div class="combatant-name" id="monsterName">Quái Vật Nhí Nhố</div>
+            <div class="hp-track">
+              <div class="hp-fill monster-hp" id="monsterHpFill" style="width: 100%"></div>
+            </div>
+            <small id="monsterHpText">HP: 100 / 100</small>
+          </div>
+          <div class="combatant-avatar monster-avatar" id="monsterAvatar">👾</div>
+        </div>
+      </div>
+
+      <!-- Không gian làm bài + Bảng nháp -->
+      <div id="workspaceGrid" class="workspace-grid">
+        <div class="question-card" id="questionCard">
+          <div class="question-meta">
+            <span id="questionTopicTag" class="topic-tag">Phép cộng trừ</span>
+            <span id="questionDiffTag" class="diff-tag">🌱 Cơ bản</span>
+          </div>
+
+          <h2 id="questionPrompt" class="question-prompt">Đang tải câu hỏi...</h2>
+
+          <!-- Khu vực minh họa trực quan (SVG đồng hồ, hình học, đặt tính, que tính...) -->
+          <div id="questionVisual" class="question-visual hidden"></div>
+
+          <!-- Khu vực trả lời Trắc nghiệm -->
+          <div id="choicesGrid" class="choices-grid hidden"></div>
+
+          <!-- Khu vực trả lời Nhập số + Bàn phím ảo cho bé -->
+          <div id="inputAnswerArea" class="input-answer-area hidden">
+            <div class="answer-input-row">
+              <input
+                type="text"
+                inputmode="numeric"
+                id="numericAnswerInput"
+                class="numeric-input"
+                placeholder="Nhập đáp án..."
+                autocomplete="off"
+              />
+              <span id="answerUnitLabel" class="answer-unit hidden"></span>
+              <button id="submitNumericBtn" class="btn btn-primary btn-lg">Kiểm Tra ✓</button>
+            </div>
+            <div class="keypad" id="virtualKeypad" aria-label="Bàn phím số hỗ trợ">
+              <button type="button" class="key-btn" data-key="1">1</button>
+              <button type="button" class="key-btn" data-key="2">2</button>
+              <button type="button" class="key-btn" data-key="3">3</button>
+              <button type="button" class="key-btn" data-key="4">4</button>
+              <button type="button" class="key-btn" data-key="5">5</button>
+              <button type="button" class="key-btn" data-key="6">6</button>
+              <button type="button" class="key-btn" data-key="7">7</button>
+              <button type="button" class="key-btn" data-key="8">8</button>
+              <button type="button" class="key-btn" data-key="9">9</button>
+              <button type="button" class="key-btn" data-key="0">0</button>
+              <button type="button" class="key-btn key-del" data-key="BACK">⌫</button>
+              <button type="button" class="key-btn key-clear" data-key="CLEAR">Xóa</button>
+            </div>
+          </div>
+
+          <!-- Phản hồi kết quả & Nút tiếp theo -->
+          <div id="feedbackBanner" class="feedback-banner hidden">
+            <div class="feedback-text-wrap">
+              <strong id="feedbackTitle">Chính xác!</strong>
+              <p id="feedbackExplain"></p>
+              <p id="feedbackTip" class="feedback-tip hidden"></p>
+            </div>
+            <button id="nextQuestionBtn" class="btn btn-primary">Câu Tiếp Theo →</button>
+          </div>
+
+          <!-- Thanh công cụ trợ giúp -->
+          <div class="question-tools">
+            <button id="hintBtn" class="btn btn-hint">💡 Xem Gợi Ý Từng Bước</button>
+            <button id="speakBtn" class="btn btn-hint" title="Đọc đề bài thành tiếng">🔊 Đọc Đề</button>
+          </div>
+
+          <div id="hintBox" class="hint-box hidden">
+            <div class="hint-title">🦉 Thầy Cú Mèo Gợi Ý:</div>
+            <div id="hintContent" class="hint-content"></div>
+          </div>
+        </div>
+
+        <!-- Bảng nháp vẽ tay (Scratchpad - học hỏi từ jspann21/Math_Problems) -->
+        <aside id="scratchpadPanel" class="scratchpad-panel hidden">
+          <div class="scratchpad-header">
+            <strong>✏️ Bảng Nháp Của Bé</strong>
+            <div class="scratchpad-controls">
+              <button class="color-dot active" data-color="#1e293b" style="background:#1e293b" title="Bút đen"></button>
+              <button class="color-dot" data-color="#2563eb" style="background:#2563eb" title="Bút xanh"></button>
+              <button class="color-dot" data-color="#dc2626" style="background:#dc2626" title="Bút đỏ"></button>
+              <button id="eraserBtn" class="btn-mini" title="Tẩy">🧹</button>
+              <button id="clearPadBtn" class="btn-mini" title="Xóa hết bảng nháp">Xóa hết</button>
+            </div>
+          </div>
+          <p class="scratchpad-tip">Bé có thể viết đặt tính dọc hoặc vẽ que tính ở đây nhé!</p>
+          <div class="canvas-wrapper">
+            <canvas id="scratchpadCanvas"></canvas>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL TỔNG KẾT PHIÊN HỌC -->
+  <div id="summaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card summary-card">
+      <div class="summary-trophy" id="summaryTrophy">🏆</div>
+      <h2 id="summaryTitle">Hoàn Thành Xuất Sắc!</h2>
+      <p id="summarySubtitle">Bé đã hoàn thành chặng luyện tập hôm nay.</p>
+
+      <div class="summary-metrics">
+        <div class="metric-box">
+          <span>Độ chính xác</span>
+          <strong id="summaryAccuracy">0%</strong>
+        </div>
+        <div class="metric-box">
+          <span>Câu trả lời đúng</span>
+          <strong id="summaryCorrect">0 / 10</strong>
+        </div>
+        <div class="metric-box">
+          <span>Sao nhận được</span>
+          <strong id="summaryStars">+0 ⭐</strong>
+        </div>
+      </div>
+
+      <div id="newBadgesEarned" class="new-badges-box hidden"></div>
+
+      <div class="modal-actions">
+        <button id="playAgainBtn" class="btn btn-primary btn-lg">🔄 Chơi Lại</button>
+        <button id="backHomeFromSummaryBtn" class="btn btn-ghost btn-lg">🏠 Về Trang Chủ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BẢNG CHO PHỤ HUYNH -->
+  <div id="parentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card profile-card">
+      <div class="modal-header-row">
+        <h2>👨‍👩‍👧 Bảng Cho Phụ Huynh</h2>
+        <button id="closeParentBtn" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div id="parentReport" class="parent-report"></div>
+      <div class="profile-footer">
+        <small>Sao lưu tiến độ để chuyển sang thiết bị khác.</small>
+        <div class="parent-actions">
+          <button id="exportProgressBtn" class="btn btn-ghost">⬇️ Xuất tiến độ</button>
+          <label class="btn btn-ghost" for="importProgressInput">⬆️ Nhập tiến độ</label>
+          <input id="importProgressInput" type="file" accept="application/json,.json" class="visually-hidden" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL HỒ SƠ & THỐNG KÊ HỌC TẬP -->
+  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card profile-card">
+      <div class="modal-header-row">
+        <h2>📊 Hồ Sơ &amp; Tiến Bộ Học Tập</h2>
+        <button id="closeProfileBtn" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="profile-edit-section">
+        <div class="form-group">
+          <label for="studentNameInput">Tên của bé:</label>
+          <div class="name-input-row">
+            <input type="text" id="studentNameInput" maxlength="24" placeholder="Nhập tên của bé..." />
+            <button id="saveNameBtn" class="btn btn-primary">Lưu tên</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Chọn nhân vật đồng hành:</label>
+          <div id="heroSelector" class="hero-selector">
+            <button type="button" class="hero-option" data-hero="🦁">🦁 Sư Tử Dũng Cảm</button>
+            <button type="button" class="hero-option" data-hero="🦉">🦉 Cú Mèo Thông Thái</button>
+            <button type="button" class="hero-option" data-hero="🐰">🐰 Thỏ Nhanh Nhẹn</button>
+            <button type="button" class="hero-option" data-hero="🐲">🐲 Rồng Nhỏ Siêu Phàm</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-breakdown">
+        <h3>📈 Thành thạo theo chủ đề</h3>
+        <div id="topicStatsList" class="topic-stats-list"></div>
+      </div>
+
+      <div class="profile-footer">
+        <small>Dữ liệu học tập được lưu tự động ngay trên trình duyệt của bé.</small>
+        <button id="resetProgressBtn" class="btn btn-danger-outline">🗑️ Đặt lại tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="learning.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
