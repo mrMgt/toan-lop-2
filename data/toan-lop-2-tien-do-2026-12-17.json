@@ -1,0 +1,365 @@
+{
+  "playerName": "Hạnh Phúc",
+  "heroAvatar": "🦁",
+  "xp": 3275,
+  "level": 33,
+  "totalStars": 785,
+  "dailyStreak": 3,
+  "lastActiveDate": "2026-12-17",
+  "dailyQuestProgress": 22,
+  "dailyQuestDate": "2026-12-17",
+  "dailyQuestClaimed": true,
+  "soundEnabled": true,
+  "selectedDifficulty": "easy",
+  "expertCorrectCount": 0,
+  "speedBestScore": 0,
+  "battleStage": 5,
+  "topicStats": {
+    "add-sub-100": {
+      "attempts": 22,
+      "correct": 20
+    },
+    "numbers-1000": {
+      "attempts": 10,
+      "correct": 9
+    },
+    "add-sub-1000": {
+      "attempts": 8,
+      "correct": 8
+    },
+    "mul-div-2-5": {
+      "attempts": 13,
+      "correct": 12
+    },
+    "word-problems": {
+      "attempts": 45,
+      "correct": 32
+    },
+    "time-calendar": {
+      "attempts": 56,
+      "correct": 35
+    },
+    "geometry-measure": {
+      "attempts": 7,
+      "correct": 7
+    },
+    "money-stats": {
+      "attempts": 8,
+      "correct": 8
+    }
+  },
+  "unlockedBadges": [
+    "first-step",
+    "monster-slayer",
+    "daily-hero",
+    "math-crown",
+    "combo-master",
+    "all-rounder",
+    "star-collector",
+    "bounce-back",
+    "brave-heart",
+    "steady-3"
+  ],
+  "mistakesQueue": [
+    {
+      "id": "word-problems-hard-1797430526676-t8t8",
+      "topicId": "word-problems",
+      "topicName": "Toán Đố Thông Minh",
+      "difficulty": "hard",
+      "diffLabel": "👑 Siêu sao",
+      "prompt": "Mẹ có 65 nghìn đồng đi chợ. Mẹ mua rau hết 24 nghìn đồng, mua cá hết 11 nghìn đồng. Hỏi mẹ còn lại bao nhiêu nghìn đồng?",
+      "visualHtml": "",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "41 nghìn đồng",
+        "35 nghìn đồng",
+        "19 nghìn đồng",
+        "30 nghìn đồng"
+      ],
+      "answer": "30 nghìn đồng",
+      "unit": "nghìn đồng",
+      "explain": "Mẹ đã tiêu: 24 + 11 = 35 (nghìn đồng). Mẹ còn lại: 65 - 35 = 30 (nghìn đồng).",
+      "hintHtml": "Bước 1: Tính tổng tiền đã tiêu 24 + 11.<br>Bước 2: Lấy 65 trừ đi số tiền đã tiêu.",
+      "box": 3,
+      "due": 1798120541484
+    },
+    {
+      "id": "time-calendar-medium-1797430402038-g8na",
+      "topicId": "time-calendar",
+      "topicName": "Xem Đồng Hồ & Lịch",
+      "difficulty": "medium",
+      "diffLabel": "🚀 Nâng cao",
+      "prompt": "Hôm nay là Thứ Năm. Hỏi 5 ngày nữa là thứ mấy?",
+      "visualHtml": "",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "Thứ Sáu",
+        "Thứ Hai",
+        "Thứ Ba",
+        "Thứ Tư"
+      ],
+      "answer": "Thứ Ba",
+      "unit": "",
+      "explain": "Đếm thêm 5 ngày sau Thứ Năm ta được Thứ Ba.",
+      "hintHtml": "Hãy xòe ngón tay đếm tiếp từ Thứ Năm thêm 5 ngày nhé!",
+      "box": 3,
+      "due": 1798120522660
+    },
+    {
+      "id": "add-sub-100-medium-1797429481756-zevt",
+      "topicId": "add-sub-100",
+      "topicName": "Cộng, Trừ Phạm Vi 100",
+      "difficulty": "medium",
+      "diffLabel": "🚀 Nâng cao",
+      "prompt": "Điền dấu thích hợp (<, =, >) vào ô trống:",
+      "visualHtml": "<div class=\"compare-expr\"><span>35 + 33</span> <span class=\"compare-blank\">?</span> <span>67</span></div>",
+      "type": "compare",
+      "orderDir": "",
+      "choices": [
+        "<",
+        "=",
+        ">"
+      ],
+      "answer": ">",
+      "unit": "",
+      "explain": "Vế trái: 35 + 33 = 68. So sánh 68 và 67 ta được dấu \">\".",
+      "hintHtml": "Tính kết quả của 35 + 33 trước, rồi so sánh với 67!",
+      "box": 2,
+      "due": 1797774869784
+    },
+    {
+      "id": "word-problems-easy-1797416458871-d3f0",
+      "topicId": "word-problems",
+      "topicName": "Toán Đố Thông Minh",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Lan có 19 nhãn vở. Minh có nhiều hơn Lan 12 nhãn vở. Hỏi Minh có bao nhiêu nhãn vở?",
+      "visualHtml": "",
+      "type": "input",
+      "orderDir": "",
+      "choices": [],
+      "answer": "31",
+      "unit": "nhãn vở",
+      "explain": "Minh có số nhãn vở là: 19 + 12 = 31 (nhãn vở).",
+      "hintHtml": "Từ khóa là <strong>\"nhiều hơn\"</strong> → ta làm phép <strong>Cộng (+)</strong>: 19 + 12.",
+      "box": 3,
+      "due": 1798119568135
+    },
+    {
+      "id": "word-problems-easy-1797416405445-qx9n",
+      "topicId": "word-problems",
+      "topicName": "Toán Đố Thông Minh",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Bác Tư thu hoạch được 29 quả cam, bác biếu hàng xóm 12 quả. Hỏi bác Tư còn lại bao nhiêu quả cam?",
+      "visualHtml": "",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "17 quả cam",
+        "28 quả cam",
+        "7 quả cam",
+        "14 quả cam"
+      ],
+      "answer": "17 quả cam",
+      "unit": "quả cam",
+      "explain": "Số cam còn lại là: 29 - 12 = 17 (quả cam).",
+      "hintHtml": "Từ khóa <strong>\"biếu đi / còn lại\"</strong> → ta làm phép <strong>Trừ (-)</strong>: 29 - 12.",
+      "box": 1,
+      "due": 1797602175002
+    },
+    {
+      "id": "word-problems-easy-1797416389597-ev6v",
+      "topicId": "word-problems",
+      "topicName": "Toán Đố Thông Minh",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Bác Tư thu hoạch được 47 quả cam, bác biếu hàng xóm 8 quả. Hỏi bác Tư còn lại bao nhiêu quả cam?",
+      "visualHtml": "",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "50 quả cam",
+        "39 quả cam",
+        "28 quả cam",
+        "49 quả cam"
+      ],
+      "answer": "39 quả cam",
+      "unit": "quả cam",
+      "explain": "Số cam còn lại là: 47 - 8 = 39 (quả cam).",
+      "hintHtml": "Từ khóa <strong>\"biếu đi / còn lại\"</strong> → ta làm phép <strong>Trừ (-)</strong>: 47 - 8.",
+      "box": 3,
+      "due": 1798119553199
+    },
+    {
+      "id": "time-calendar-easy-1797416336551-3lnj",
+      "topicId": "time-calendar",
+      "topicName": "Xem Đồng Hồ & Lịch",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Quan sát đồng hồ và cho biết đồng hồ đang chỉ mấy giờ?",
+      "visualHtml": "\n      <svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" aria-label=\"Đồng hồ chỉ 9 giờ 30 phút\">\n        <circle cx=\"100\" cy=\"100\" r=\"93\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"6\" />\n        <circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\" />\n        <line x1=\"100.0\" y1=\"20.0\" x2=\"100.0\" y2=\"12.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"108.8\" y1=\"16.5\" x2=\"109.2\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"17.8\" x2=\"118.3\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"20.1\" x2=\"127.2\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"134.2\" y1=\"23.3\" x2=\"135.8\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"30.7\" x2=\"144.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"149.4\" y1=\"32.0\" x2=\"151.7\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"37.6\" x2=\"158.9\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"43.8\" x2=\"165.4\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"168.0\" y1=\"50.6\" x2=\"171.2\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"60.0\" x2=\"176.2\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"176.7\" y1=\"65.8\" x2=\"180.4\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"74.0\" x2=\"183.7\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"82.5\" x2=\"186.1\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"183.5\" y1=\"91.2\" x2=\"187.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"180.0\" y1=\"100.0\" x2=\"188.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"183.5\" y1=\"108.8\" x2=\"187.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"117.5\" x2=\"186.1\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"126.0\" x2=\"183.7\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"176.7\" y1=\"134.2\" x2=\"180.4\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"140.0\" x2=\"176.2\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"168.0\" y1=\"149.4\" x2=\"171.2\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"156.2\" x2=\"165.4\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"162.4\" x2=\"158.9\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"149.4\" y1=\"168.0\" x2=\"151.7\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"169.3\" x2=\"144.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"134.2\" y1=\"176.7\" x2=\"135.8\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"179.9\" x2=\"127.2\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"182.2\" x2=\"118.3\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"108.8\" y1=\"183.5\" x2=\"109.2\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"100.0\" y1=\"180.0\" x2=\"100.0\" y2=\"188.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"91.2\" y1=\"183.5\" x2=\"90.8\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"182.2\" x2=\"81.7\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"179.9\" x2=\"72.8\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"65.8\" y1=\"176.7\" x2=\"64.2\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"169.3\" x2=\"56.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"50.6\" y1=\"168.0\" x2=\"48.3\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"162.4\" x2=\"41.1\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"156.2\" x2=\"34.6\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"32.0\" y1=\"149.4\" x2=\"28.8\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"140.0\" x2=\"23.8\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"23.3\" y1=\"134.2\" x2=\"19.6\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"126.0\" x2=\"16.3\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"117.5\" x2=\"13.9\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"16.5\" y1=\"108.8\" x2=\"12.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.0\" y1=\"100.0\" x2=\"12.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"16.5\" y1=\"91.2\" x2=\"12.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"82.5\" x2=\"13.9\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"74.0\" x2=\"16.3\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"23.3\" y1=\"65.8\" x2=\"19.6\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"60.0\" x2=\"23.8\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"32.0\" y1=\"50.6\" x2=\"28.8\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"43.8\" x2=\"34.6\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"37.6\" x2=\"41.1\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"50.6\" y1=\"32.0\" x2=\"48.3\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"30.7\" x2=\"56.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"65.8\" y1=\"23.3\" x2=\"64.2\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"20.1\" x2=\"72.8\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"17.8\" x2=\"81.7\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"91.2\" y1=\"16.5\" x2=\"90.8\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><text x=\"133.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">1</text><text x=\"157.2\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2</text><text x=\"166.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">3</text><text x=\"157.2\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">4</text><text x=\"133.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">5</text><text x=\"100.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">6</text><text x=\"67.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">7</text><text x=\"42.8\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">8</text><text x=\"34.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">9</text><text x=\"42.8\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">10</text><text x=\"67.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">11</text><text x=\"100.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">12</text>\n        <g transform=\"rotate(285, 100, 100)\">\n          <line x1=\"100\" y1=\"105\" x2=\"100\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\" />\n        </g>\n        <g transform=\"rotate(180, 100, 100)\">\n          <line x1=\"100\" y1=\"107\" x2=\"100\" y2=\"32\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#2563eb\" />\n      </svg>\n      <small style=\"color:#64748b;font-weight:700;\">Kim ngắn (đen): chỉ giờ • Kim dài (đỏ): chỉ phút</small>\n    ",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "9 giờ 15 phút",
+        "10 giờ 30 phút",
+        "8 giờ 30 phút",
+        "9 giờ 30 phút"
+      ],
+      "answer": "9 giờ 30 phút",
+      "unit": "",
+      "explain": "Kim ngắn chỉ vào giữa số 9 và 10, kim dài chỉ số 6 → 9 giờ 30 phút.",
+      "hintHtml": "Khi kim dài chỉ số 12 là giờ đúng (:00); khi kim dài chỉ số 6 là giờ rưỡi (:30).",
+      "box": 3,
+      "due": 1798119527667
+    },
+    {
+      "id": "time-calendar-easy-1797416331775-wziy",
+      "topicId": "time-calendar",
+      "topicName": "Xem Đồng Hồ & Lịch",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Quan sát đồng hồ và cho biết đồng hồ đang chỉ mấy giờ?",
+      "visualHtml": "\n      <svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" aria-label=\"Đồng hồ chỉ 6 giờ 30 phút\">\n        <circle cx=\"100\" cy=\"100\" r=\"93\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"6\" />\n        <circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\" />\n        <line x1=\"100.0\" y1=\"20.0\" x2=\"100.0\" y2=\"12.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"108.8\" y1=\"16.5\" x2=\"109.2\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"17.8\" x2=\"118.3\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"20.1\" x2=\"127.2\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"134.2\" y1=\"23.3\" x2=\"135.8\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"30.7\" x2=\"144.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"149.4\" y1=\"32.0\" x2=\"151.7\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"37.6\" x2=\"158.9\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"43.8\" x2=\"165.4\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"168.0\" y1=\"50.6\" x2=\"171.2\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"60.0\" x2=\"176.2\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"176.7\" y1=\"65.8\" x2=\"180.4\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"74.0\" x2=\"183.7\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"82.5\" x2=\"186.1\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"183.5\" y1=\"91.2\" x2=\"187.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"180.0\" y1=\"100.0\" x2=\"188.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"183.5\" y1=\"108.8\" x2=\"187.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"117.5\" x2=\"186.1\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"126.0\" x2=\"183.7\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"176.7\" y1=\"134.2\" x2=\"180.4\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"140.0\" x2=\"176.2\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"168.0\" y1=\"149.4\" x2=\"171.2\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"156.2\" x2=\"165.4\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"162.4\" x2=\"158.9\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"149.4\" y1=\"168.0\" x2=\"151.7\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"169.3\" x2=\"144.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"134.2\" y1=\"176.7\" x2=\"135.8\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"179.9\" x2=\"127.2\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"182.2\" x2=\"118.3\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"108.8\" y1=\"183.5\" x2=\"109.2\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"100.0\" y1=\"180.0\" x2=\"100.0\" y2=\"188.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"91.2\" y1=\"183.5\" x2=\"90.8\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"182.2\" x2=\"81.7\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"179.9\" x2=\"72.8\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"65.8\" y1=\"176.7\" x2=\"64.2\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"169.3\" x2=\"56.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"50.6\" y1=\"168.0\" x2=\"48.3\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"162.4\" x2=\"41.1\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"156.2\" x2=\"34.6\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"32.0\" y1=\"149.4\" x2=\"28.8\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"140.0\" x2=\"23.8\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"23.3\" y1=\"134.2\" x2=\"19.6\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"126.0\" x2=\"16.3\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"117.5\" x2=\"13.9\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"16.5\" y1=\"108.8\" x2=\"12.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.0\" y1=\"100.0\" x2=\"12.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"16.5\" y1=\"91.2\" x2=\"12.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"82.5\" x2=\"13.9\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"74.0\" x2=\"16.3\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"23.3\" y1=\"65.8\" x2=\"19.6\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"60.0\" x2=\"23.8\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"32.0\" y1=\"50.6\" x2=\"28.8\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"43.8\" x2=\"34.6\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"37.6\" x2=\"41.1\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"50.6\" y1=\"32.0\" x2=\"48.3\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"30.7\" x2=\"56.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"65.8\" y1=\"23.3\" x2=\"64.2\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"20.1\" x2=\"72.8\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"17.8\" x2=\"81.7\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"91.2\" y1=\"16.5\" x2=\"90.8\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><text x=\"133.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">1</text><text x=\"157.2\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2</text><text x=\"166.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">3</text><text x=\"157.2\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">4</text><text x=\"133.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">5</text><text x=\"100.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">6</text><text x=\"67.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">7</text><text x=\"42.8\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">8</text><text x=\"34.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">9</text><text x=\"42.8\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">10</text><text x=\"67.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">11</text><text x=\"100.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">12</text>\n        <g transform=\"rotate(195, 100, 100)\">\n          <line x1=\"100\" y1=\"105\" x2=\"100\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\" />\n        </g>\n        <g transform=\"rotate(180, 100, 100)\">\n          <line x1=\"100\" y1=\"107\" x2=\"100\" y2=\"32\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#2563eb\" />\n      </svg>\n      <small style=\"color:#64748b;font-weight:700;\">Kim ngắn (đen): chỉ giờ • Kim dài (đỏ): chỉ phút</small>\n    ",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "6 giờ 30 phút",
+        "7 giờ 30 phút",
+        "6 giờ 15 phút",
+        "5 giờ 30 phút"
+      ],
+      "answer": "6 giờ 30 phút",
+      "unit": "",
+      "explain": "Kim ngắn chỉ vào giữa số 6 và 7, kim dài chỉ số 6 → 6 giờ 30 phút.",
+      "hintHtml": "Khi kim dài chỉ số 12 là giờ đúng (:00); khi kim dài chỉ số 6 là giờ rưỡi (:30).",
+      "box": 3,
+      "due": 1798120499867
+    },
+    {
+      "id": "time-calendar-easy-1797416329055-gevb",
+      "topicId": "time-calendar",
+      "topicName": "Xem Đồng Hồ & Lịch",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Quan sát đồng hồ và cho biết đồng hồ đang chỉ mấy giờ?",
+      "visualHtml": "\n      <svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" aria-label=\"Đồng hồ chỉ 3 giờ 0 phút\">\n        <circle cx=\"100\" cy=\"100\" r=\"93\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"6\" />\n        <circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\" />\n        <line x1=\"100.0\" y1=\"20.0\" x2=\"100.0\" y2=\"12.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"108.8\" y1=\"16.5\" x2=\"109.2\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"17.8\" x2=\"118.3\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"20.1\" x2=\"127.2\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"134.2\" y1=\"23.3\" x2=\"135.8\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"30.7\" x2=\"144.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"149.4\" y1=\"32.0\" x2=\"151.7\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"37.6\" x2=\"158.9\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"43.8\" x2=\"165.4\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"168.0\" y1=\"50.6\" x2=\"171.2\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"60.0\" x2=\"176.2\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"176.7\" y1=\"65.8\" x2=\"180.4\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"74.0\" x2=\"183.7\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"82.5\" x2=\"186.1\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"183.5\" y1=\"91.2\" x2=\"187.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"180.0\" y1=\"100.0\" x2=\"188.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"183.5\" y1=\"108.8\" x2=\"187.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"117.5\" x2=\"186.1\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"126.0\" x2=\"183.7\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"176.7\" y1=\"134.2\" x2=\"180.4\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"140.0\" x2=\"176.2\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"168.0\" y1=\"149.4\" x2=\"171.2\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"156.2\" x2=\"165.4\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"162.4\" x2=\"158.9\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"149.4\" y1=\"168.0\" x2=\"151.7\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"169.3\" x2=\"144.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"134.2\" y1=\"176.7\" x2=\"135.8\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"179.9\" x2=\"127.2\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"182.2\" x2=\"118.3\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"108.8\" y1=\"183.5\" x2=\"109.2\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"100.0\" y1=\"180.0\" x2=\"100.0\" y2=\"188.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"91.2\" y1=\"183.5\" x2=\"90.8\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"182.2\" x2=\"81.7\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"179.9\" x2=\"72.8\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"65.8\" y1=\"176.7\" x2=\"64.2\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"169.3\" x2=\"56.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"50.6\" y1=\"168.0\" x2=\"48.3\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"162.4\" x2=\"41.1\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"156.2\" x2=\"34.6\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"32.0\" y1=\"149.4\" x2=\"28.8\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"140.0\" x2=\"23.8\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"23.3\" y1=\"134.2\" x2=\"19.6\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"126.0\" x2=\"16.3\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"117.5\" x2=\"13.9\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"16.5\" y1=\"108.8\" x2=\"12.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.0\" y1=\"100.0\" x2=\"12.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"16.5\" y1=\"91.2\" x2=\"12.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"82.5\" x2=\"13.9\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"74.0\" x2=\"16.3\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"23.3\" y1=\"65.8\" x2=\"19.6\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"60.0\" x2=\"23.8\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"32.0\" y1=\"50.6\" x2=\"28.8\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"43.8\" x2=\"34.6\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"37.6\" x2=\"41.1\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"50.6\" y1=\"32.0\" x2=\"48.3\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"30.7\" x2=\"56.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"65.8\" y1=\"23.3\" x2=\"64.2\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"20.1\" x2=\"72.8\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"17.8\" x2=\"81.7\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"91.2\" y1=\"16.5\" x2=\"90.8\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><text x=\"133.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">1</text><text x=\"157.2\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2</text><text x=\"166.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">3</text><text x=\"157.2\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">4</text><text x=\"133.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">5</text><text x=\"100.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">6</text><text x=\"67.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">7</text><text x=\"42.8\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">8</text><text x=\"34.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">9</text><text x=\"42.8\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">10</text><text x=\"67.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">11</text><text x=\"100.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">12</text>\n        <g transform=\"rotate(90, 100, 100)\">\n          <line x1=\"100\" y1=\"105\" x2=\"100\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\" />\n        </g>\n        <g transform=\"rotate(0, 100, 100)\">\n          <line x1=\"100\" y1=\"107\" x2=\"100\" y2=\"32\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#2563eb\" />\n      </svg>\n      <small style=\"color:#64748b;font-weight:700;\">Kim ngắn (đen): chỉ giờ • Kim dài (đỏ): chỉ phút</small>\n    ",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "2 giờ đúng",
+        "3 giờ đúng",
+        "3 giờ 30 phút",
+        "4 giờ đúng"
+      ],
+      "answer": "3 giờ đúng",
+      "unit": "",
+      "explain": "Kim ngắn chỉ vào số 3, kim dài chỉ số 12 → 3 giờ đúng.",
+      "hintHtml": "Khi kim dài chỉ số 12 là giờ đúng (:00); khi kim dài chỉ số 6 là giờ rưỡi (:30).",
+      "box": 3,
+      "due": 1798120493034
+    },
+    {
+      "id": "time-calendar-easy-1797416327383-m7gj",
+      "topicId": "time-calendar",
+      "topicName": "Xem Đồng Hồ & Lịch",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Quan sát đồng hồ và cho biết đồng hồ đang chỉ mấy giờ?",
+      "visualHtml": "\n      <svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" aria-label=\"Đồng hồ chỉ 7 giờ 30 phút\">\n        <circle cx=\"100\" cy=\"100\" r=\"93\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"6\" />\n        <circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\" />\n        <line x1=\"100.0\" y1=\"20.0\" x2=\"100.0\" y2=\"12.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"108.8\" y1=\"16.5\" x2=\"109.2\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"17.8\" x2=\"118.3\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"20.1\" x2=\"127.2\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"134.2\" y1=\"23.3\" x2=\"135.8\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"30.7\" x2=\"144.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"149.4\" y1=\"32.0\" x2=\"151.7\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"37.6\" x2=\"158.9\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"43.8\" x2=\"165.4\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"168.0\" y1=\"50.6\" x2=\"171.2\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"60.0\" x2=\"176.2\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"176.7\" y1=\"65.8\" x2=\"180.4\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"74.0\" x2=\"183.7\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"82.5\" x2=\"186.1\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"183.5\" y1=\"91.2\" x2=\"187.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"180.0\" y1=\"100.0\" x2=\"188.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"183.5\" y1=\"108.8\" x2=\"187.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"117.5\" x2=\"186.1\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"126.0\" x2=\"183.7\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"176.7\" y1=\"134.2\" x2=\"180.4\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"140.0\" x2=\"176.2\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"168.0\" y1=\"149.4\" x2=\"171.2\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"156.2\" x2=\"165.4\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"162.4\" x2=\"158.9\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"149.4\" y1=\"168.0\" x2=\"151.7\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"169.3\" x2=\"144.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"134.2\" y1=\"176.7\" x2=\"135.8\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"179.9\" x2=\"127.2\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"182.2\" x2=\"118.3\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"108.8\" y1=\"183.5\" x2=\"109.2\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"100.0\" y1=\"180.0\" x2=\"100.0\" y2=\"188.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"91.2\" y1=\"183.5\" x2=\"90.8\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"182.2\" x2=\"81.7\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"179.9\" x2=\"72.8\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"65.8\" y1=\"176.7\" x2=\"64.2\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"169.3\" x2=\"56.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"50.6\" y1=\"168.0\" x2=\"48.3\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"162.4\" x2=\"41.1\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"156.2\" x2=\"34.6\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"32.0\" y1=\"149.4\" x2=\"28.8\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"140.0\" x2=\"23.8\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"23.3\" y1=\"134.2\" x2=\"19.6\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"126.0\" x2=\"16.3\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"117.5\" x2=\"13.9\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"16.5\" y1=\"108.8\" x2=\"12.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.0\" y1=\"100.0\" x2=\"12.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"16.5\" y1=\"91.2\" x2=\"12.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"82.5\" x2=\"13.9\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"74.0\" x2=\"16.3\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"23.3\" y1=\"65.8\" x2=\"19.6\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"60.0\" x2=\"23.8\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"32.0\" y1=\"50.6\" x2=\"28.8\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"43.8\" x2=\"34.6\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"37.6\" x2=\"41.1\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"50.6\" y1=\"32.0\" x2=\"48.3\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"30.7\" x2=\"56.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"65.8\" y1=\"23.3\" x2=\"64.2\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"20.1\" x2=\"72.8\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"17.8\" x2=\"81.7\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"91.2\" y1=\"16.5\" x2=\"90.8\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><text x=\"133.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">1</text><text x=\"157.2\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2</text><text x=\"166.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">3</text><text x=\"157.2\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">4</text><text x=\"133.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">5</text><text x=\"100.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">6</text><text x=\"67.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">7</text><text x=\"42.8\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">8</text><text x=\"34.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">9</text><text x=\"42.8\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">10</text><text x=\"67.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">11</text><text x=\"100.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">12</text>\n        <g transform=\"rotate(225, 100, 100)\">\n          <line x1=\"100\" y1=\"105\" x2=\"100\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\" />\n        </g>\n        <g transform=\"rotate(180, 100, 100)\">\n          <line x1=\"100\" y1=\"107\" x2=\"100\" y2=\"32\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#2563eb\" />\n      </svg>\n      <small style=\"color:#64748b;font-weight:700;\">Kim ngắn (đen): chỉ giờ • Kim dài (đỏ): chỉ phút</small>\n    ",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "7 giờ 30 phút",
+        "8 giờ 30 phút",
+        "7 giờ 15 phút",
+        "6 giờ 30 phút"
+      ],
+      "answer": "7 giờ 30 phút",
+      "unit": "",
+      "explain": "Kim ngắn chỉ vào giữa số 7 và 8, kim dài chỉ số 6 → 7 giờ 30 phút.",
+      "hintHtml": "Khi kim dài chỉ số 12 là giờ đúng (:00); khi kim dài chỉ số 6 là giờ rưỡi (:30).",
+      "box": 1,
+      "due": 1797602165789
+    },
+    {
+      "id": "time-calendar-easy-1797416319771-x8lq",
+      "topicId": "time-calendar",
+      "topicName": "Xem Đồng Hồ & Lịch",
+      "difficulty": "easy",
+      "diffLabel": "🌱 Cơ bản",
+      "prompt": "Quan sát đồng hồ và cho biết đồng hồ đang chỉ mấy giờ?",
+      "visualHtml": "\n      <svg width=\"200\" height=\"200\" viewBox=\"0 0 200 200\" aria-label=\"Đồng hồ chỉ 5 giờ 30 phút\">\n        <circle cx=\"100\" cy=\"100\" r=\"93\" fill=\"#ffffff\" stroke=\"#3b82f6\" stroke-width=\"6\" />\n        <circle cx=\"100\" cy=\"100\" r=\"88\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\" />\n        <line x1=\"100.0\" y1=\"20.0\" x2=\"100.0\" y2=\"12.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"108.8\" y1=\"16.5\" x2=\"109.2\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"17.8\" x2=\"118.3\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"20.1\" x2=\"127.2\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"134.2\" y1=\"23.3\" x2=\"135.8\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"30.7\" x2=\"144.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"149.4\" y1=\"32.0\" x2=\"151.7\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"37.6\" x2=\"158.9\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"43.8\" x2=\"165.4\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"168.0\" y1=\"50.6\" x2=\"171.2\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"60.0\" x2=\"176.2\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"176.7\" y1=\"65.8\" x2=\"180.4\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"74.0\" x2=\"183.7\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"82.5\" x2=\"186.1\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"183.5\" y1=\"91.2\" x2=\"187.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"180.0\" y1=\"100.0\" x2=\"188.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"183.5\" y1=\"108.8\" x2=\"187.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"182.2\" y1=\"117.5\" x2=\"186.1\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"179.9\" y1=\"126.0\" x2=\"183.7\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"176.7\" y1=\"134.2\" x2=\"180.4\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"169.3\" y1=\"140.0\" x2=\"176.2\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"168.0\" y1=\"149.4\" x2=\"171.2\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"162.4\" y1=\"156.2\" x2=\"165.4\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"156.2\" y1=\"162.4\" x2=\"158.9\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"149.4\" y1=\"168.0\" x2=\"151.7\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"140.0\" y1=\"169.3\" x2=\"144.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"134.2\" y1=\"176.7\" x2=\"135.8\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"126.0\" y1=\"179.9\" x2=\"127.2\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"117.5\" y1=\"182.2\" x2=\"118.3\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"108.8\" y1=\"183.5\" x2=\"109.2\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"100.0\" y1=\"180.0\" x2=\"100.0\" y2=\"188.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"91.2\" y1=\"183.5\" x2=\"90.8\" y2=\"187.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"182.2\" x2=\"81.7\" y2=\"186.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"179.9\" x2=\"72.8\" y2=\"183.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"65.8\" y1=\"176.7\" x2=\"64.2\" y2=\"180.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"169.3\" x2=\"56.0\" y2=\"176.2\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"50.6\" y1=\"168.0\" x2=\"48.3\" y2=\"171.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"162.4\" x2=\"41.1\" y2=\"165.4\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"156.2\" x2=\"34.6\" y2=\"158.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"32.0\" y1=\"149.4\" x2=\"28.8\" y2=\"151.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"140.0\" x2=\"23.8\" y2=\"144.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"23.3\" y1=\"134.2\" x2=\"19.6\" y2=\"135.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"126.0\" x2=\"16.3\" y2=\"127.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"117.5\" x2=\"13.9\" y2=\"118.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"16.5\" y1=\"108.8\" x2=\"12.5\" y2=\"109.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.0\" y1=\"100.0\" x2=\"12.0\" y2=\"100.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"16.5\" y1=\"91.2\" x2=\"12.5\" y2=\"90.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"17.8\" y1=\"82.5\" x2=\"13.9\" y2=\"81.7\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"20.1\" y1=\"74.0\" x2=\"16.3\" y2=\"72.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"23.3\" y1=\"65.8\" x2=\"19.6\" y2=\"64.2\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"30.7\" y1=\"60.0\" x2=\"23.8\" y2=\"56.0\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"32.0\" y1=\"50.6\" x2=\"28.8\" y2=\"48.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"37.6\" y1=\"43.8\" x2=\"34.6\" y2=\"41.1\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"43.8\" y1=\"37.6\" x2=\"41.1\" y2=\"34.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"50.6\" y1=\"32.0\" x2=\"48.3\" y2=\"28.8\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"60.0\" y1=\"30.7\" x2=\"56.0\" y2=\"23.8\" stroke=\"#475569\" stroke-width=\"2.5\" /><line x1=\"65.8\" y1=\"23.3\" x2=\"64.2\" y2=\"19.6\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"74.0\" y1=\"20.1\" x2=\"72.8\" y2=\"16.3\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"82.5\" y1=\"17.8\" x2=\"81.7\" y2=\"13.9\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><line x1=\"91.2\" y1=\"16.5\" x2=\"90.8\" y2=\"12.5\" stroke=\"#cbd5e1\" stroke-width=\"1.2\" /><text x=\"133.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">1</text><text x=\"157.2\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">2</text><text x=\"166.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">3</text><text x=\"157.2\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">4</text><text x=\"133.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">5</text><text x=\"100.0\" y=\"171.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">6</text><text x=\"67.0\" y=\"162.2\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">7</text><text x=\"42.8\" y=\"138.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">8</text><text x=\"34.0\" y=\"105.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">9</text><text x=\"42.8\" y=\"72.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">10</text><text x=\"67.0\" y=\"47.8\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">11</text><text x=\"100.0\" y=\"39.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"800\" fill=\"#1e293b\">12</text>\n        <g transform=\"rotate(165, 100, 100)\">\n          <line x1=\"100\" y1=\"105\" x2=\"100\" y2=\"54\" stroke=\"#1e293b\" stroke-width=\"6\" stroke-linecap=\"round\" />\n        </g>\n        <g transform=\"rotate(180, 100, 100)\">\n          <line x1=\"100\" y1=\"107\" x2=\"100\" y2=\"32\" stroke=\"#ef4444\" stroke-width=\"4\" stroke-linecap=\"round\" />\n        </g>\n        <circle cx=\"100\" cy=\"100\" r=\"6\" fill=\"#2563eb\" />\n      </svg>\n      <small style=\"color:#64748b;font-weight:700;\">Kim ngắn (đen): chỉ giờ • Kim dài (đỏ): chỉ phút</small>\n    ",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "5 giờ 15 phút",
+        "4 giờ 30 phút",
+        "5 giờ 30 phút",
+        "6 giờ 30 phút"
+      ],
+      "answer": "5 giờ 30 phút",
+      "unit": "",
+      "explain": "Kim ngắn chỉ vào giữa số 5 và 6, kim dài chỉ số 6 → 5 giờ 30 phút.",
+      "hintHtml": "Khi kim dài chỉ số 12 là giờ đúng (:00); khi kim dài chỉ số 6 là giờ rưỡi (:30).",
+      "box": 2,
+      "due": 1797774882451
+    },
+    {
+      "id": "word-problems-medium-1797342570720-0991",
+      "topicId": "word-problems",
+      "topicName": "Toán Đố Thông Minh",
+      "difficulty": "medium",
+      "diffLabel": "🚀 Nâng cao",
+      "prompt": "Mỗi bàn học có 3 bạn ngồi. Lớp 2A có 6 bàn như vậy. Hỏi lớp 2A có bao nhiêu bạn ngồi?",
+      "visualHtml": "",
+      "type": "choice",
+      "orderDir": "",
+      "choices": [
+        "7 bạn",
+        "8 bạn",
+        "18 bạn",
+        "16 bạn"
+      ],
+      "answer": "18 bạn",
+      "unit": "bạn",
+      "explain": "6 bàn, mỗi bàn 3 bạn: 3 × 6 = 18 (bạn).",
+      "hintHtml": "Mỗi nhóm có 3 bạn, có 6 nhóm → phép <strong>Nhân (×)</strong>: 3 × 6.",
+      "box": 1,
+      "due": 1797602179541
+    }
+  ],
+  "gentleMode": true,
+  "mistakeTypes": {
+    "carry-borrow": 14,
+    "other": 17,
+    "off-by-one": 3,
+    "compare-logic": 2
+  },
+  "dailyLog": {
+    "2026-12-15": {
+      "answered": 18,
+      "correct": 13
+    },
+    "2026-12-16": {
+      "answered": 120,
+      "correct": 96
+    },
+    "2026-12-17": {
+      "answered": 31,
+      "correct": 22
+    }
+  },
+  "confidence": {
+    "answered": 169,
+    "stretch": 9,
+    "afterWrong": 26,
+    "afterWrongCorrect": 17,
+    "hintUsed": 6
+  },
+  "microDone": 0,
+  "stretchCorrect": 6
+}

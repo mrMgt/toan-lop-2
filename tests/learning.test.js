@@ -26,6 +26,8 @@ test('mistake classifier recognises carry, off-by-one, digit swap and logic erro
   assert.equal(L.classifyMistake({ type: 'compare', answer: '>' }, '<'), 'compare-logic');
   assert.equal(L.classifyMistake({ type: 'truefalse', answer: 'Đúng' }, 'Sai'), 'compare-logic');
   assert.equal(L.classifyMistake({ type: 'order', answer: '1,2,3' }, '3,2,1'), 'order-logic');
+  assert.equal(L.classifyMistake({ type: 'clock-set', answer: '3:30' }, '4:30'), 'time-logic');
+  assert.equal(L.classifyMistake({ type: 'money-pay', answer: '17000' }, '15000'), 'money-logic');
 });
 
 test('adaptive difficulty goes up after 3 correct, down after 2 wrong, and stays within one step of base', () => {
@@ -178,7 +180,67 @@ test('new effort badges exist and every badge id used by app.js is defined', () 
 test('page loads learning.js before app.js and exposes the new controls', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(html.indexOf('learning.js') > -1 && html.indexOf('learning.js') < html.indexOf('app.js'));
-  for (const id of ['startMicroCard', 'gentleToggleBtn', 'parentModal', 'parentReport', 'feedbackTip', 'speakBtn']) {
+  for (const id of ['startMicroCard', 'gentleToggleBtn', 'parentModal', 'parentReport', 'feedbackTip', 'speakBtn', 'shopBtn', 'startTreasureBtn']) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
+});
+
+test('migrateProgressState preserves all v1 saved child progress when upgrading', () => {
+  const base = {
+    playerName: 'Bé Minh',
+    heroAvatar: '🦁',
+    xp: 0,
+    level: 1,
+    totalStars: 0,
+    dailyStreak: 1,
+    selectedDifficulty: 'easy',
+    topicStats: { 'add-sub-100': { attempts: 0, correct: 0 }, 'numbers-1000': { attempts: 0, correct: 0 } },
+    unlockedBadges: [],
+    mistakesQueue: [],
+    mistakeTypes: {},
+    dailyLog: {},
+    confidence: { answered: 0, stretch: 0, afterWrong: 0, afterWrongCorrect: 0, hintUsed: 0 },
+    gentleMode: true,
+    microDone: 0,
+    stretchCorrect: 0,
+    expertCorrectCount: 0,
+    unlockedHeroes: ['🦁', '🦉', '🐰', '🐲'],
+    unlockedThemes: ['sunny'],
+    activeTheme: 'sunny',
+    dailyChallengeDate: '',
+    dailyChallengeDone: false
+  };
+  const v1Saved = {
+    playerName: 'Bé Bông',
+    heroAvatar: '🐰',
+    xp: 245,
+    level: 3,
+    totalStars: 138,
+    dailyStreak: 6,
+    selectedDifficulty: 'medium',
+    speedBestScore: 92,
+    battleStage: 5,
+    topicStats: { 'add-sub-100': { attempts: 18, correct: 16 } },
+    unlockedBadges: ['first-step', 'daily-hero'],
+    mistakesQueue: [{ id: 'old-1', type: 'input', prompt: '12 + 9 = ?', answer: '21', box: 1, due: NOW }],
+    dailyLog: { '2026-12-16': { answered: 12, correct: 11 } },
+    confidence: { answered: 18, stretch: 3, afterWrong: 2, afterWrongCorrect: 2, hintUsed: 1 }
+  };
+
+  const upgraded = L.migrateProgressState(v1Saved, base, ['easy', 'medium', 'hard', 'expert']);
+  assert.equal(upgraded.playerName, 'Bé Bông');
+  assert.equal(upgraded.heroAvatar, '🐰');
+  assert.equal(upgraded.xp, 245);
+  assert.equal(upgraded.level, 3);
+  assert.equal(upgraded.totalStars, 138);
+  assert.equal(upgraded.dailyStreak, 6);
+  assert.equal(upgraded.speedBestScore, 92);
+  assert.equal(upgraded.battleStage, 5);
+  assert.deepEqual(plain(upgraded.topicStats['add-sub-100']), { attempts: 18, correct: 16 });
+  assert.deepEqual(plain(upgraded.topicStats['numbers-1000']), { attempts: 0, correct: 0 });
+  assert.deepEqual(plain(upgraded.unlockedBadges), ['first-step', 'daily-hero']);
+  assert.equal(upgraded.mistakesQueue.length, 1);
+  assert.deepEqual(plain(upgraded.unlockedHeroes), ['🦁', '🦉', '🐰', '🐲']);
+  assert.deepEqual(plain(upgraded.unlockedThemes), ['sunny']);
+  assert.equal(upgraded.activeTheme, 'sunny');
 });

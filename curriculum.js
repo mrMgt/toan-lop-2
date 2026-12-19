@@ -343,6 +343,139 @@
     100000: 'background:#dcfce7;color:#166534;'
   };
 
+  function renderNumberLineSvg(start, step1, step2, isAdd = true, showAnswer = false) {
+    const mid = isAdd ? start + step1 : start - step1;
+    const end = isAdd ? mid + step2 : mid - step2;
+    const op = isAdd ? '+' : '-';
+    const pts = isAdd ? [start, mid, end] : [end, mid, start];
+    const xPos = isAdd ? [45, 160, 275] : [275, 160, 45];
+    const midLabel = isAdd ? `${op}${step1}` : `${op}${step1}`;
+    const endLabel = isAdd ? `${op}${step2}` : `${op}${step2}`;
+    return `
+      <svg width="320" height="115" viewBox="0 0 320 115" aria-label="Tia số nhảy cóc">
+        <line x1="20" y1="82" x2="300" y2="82" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="300,82 290,76 290,88" fill="#334155"/>
+        <path d="M ${xPos[0]},76 Q ${(xPos[0] + xPos[1]) / 2},24 ${xPos[1]},74" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="5,4"/>
+        <path d="M ${xPos[1]},76 Q ${(xPos[1] + xPos[2]) / 2},24 ${xPos[2]},74" fill="none" stroke="#ec4899" stroke-width="3" stroke-dasharray="5,4"/>
+        <text x="${(xPos[0] + xPos[1]) / 2}" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">${midLabel}</text>
+        <text x="${(xPos[1] + xPos[2]) / 2}" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#be185d">${endLabel}</text>
+        <circle cx="${xPos[0]}" cy="82" r="5" fill="#0f172a"/>
+        <circle cx="${xPos[1]}" cy="82" r="5" fill="#2563eb"/>
+        <circle cx="${xPos[2]}" cy="82" r="6" fill="#dc2626"/>
+        <text x="${xPos[0]}" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">${start}</text>
+        <text x="${xPos[1]}" y="104" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8">${mid}</text>
+        <text x="${xPos[2]}" y="104" text-anchor="middle" font-size="15" font-weight="900" fill="#dc2626">${showAnswer ? end : '?'}</text>
+        <text x="160" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">🐸 Chú ếch nhảy trên tia số (${pts[0]} → ${pts[2]})</text>
+      </svg>
+    `;
+  }
+
+  function renderNumberPyramidSvg(vals, missingKey) {
+    // vals: { top, midL, midR, botL, botM, botR }
+    const cell = (key, x, y, fill) => {
+      const isMissing = key === missingKey;
+      const text = isMissing ? '?' : vals[key];
+      return `
+        <rect x="${x}" y="${y}" width="66" height="36" rx="8" fill="${isMissing ? '#fef3c7' : fill}" stroke="${isMissing ? '#d97706' : '#3b82f6'}" stroke-width="${isMissing ? 3 : 2}"/>
+        <text x="${x + 33}" y="${y + 23}" text-anchor="middle" font-size="15" font-weight="900" fill="${isMissing ? '#b45309' : '#0f172a'}">${text}</text>
+      `;
+    };
+    return `
+      <svg width="260" height="145" viewBox="0 0 260 145" aria-label="Tháp số 3 tầng">
+        ${cell('top', 97, 10, '#dbeafe')}
+        ${cell('midL', 62, 52, '#e0f2fe')}
+        ${cell('midR', 132, 52, '#e0f2fe')}
+        ${cell('botL', 27, 94, '#f1f5f9')}
+        ${cell('botM', 97, 94, '#f1f5f9')}
+        ${cell('botR', 167, 94, '#f1f5f9')}
+        <text x="130" y="141" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">Quy luật: Ô trên = Tổng 2 ô liền dưới</text>
+      </svg>
+    `;
+  }
+
+  function renderMachineSvg(inputStr, op1, op2, outputStr) {
+    return `
+      <div class="math-machine" aria-label="Cỗ máy biến đổi số">
+        <span class="machine-node ${inputStr === '?' ? 'mystery' : ''}">${inputStr}</span>
+        <span class="machine-arrow">→</span>
+        <span class="machine-gear">${op1}</span>
+        <span class="machine-arrow">→</span>
+        <span class="machine-gear">${op2}</span>
+        <span class="machine-arrow">→</span>
+        <span class="machine-node ${outputStr === '?' ? 'mystery' : ''}">${outputStr}</span>
+      </div>
+    `;
+  }
+
+  function renderBalanceScaleSvg(leftLabel, rightLabel) {
+    return `
+      <svg width="280" height="135" viewBox="0 0 280 135" aria-label="Cân thăng bằng">
+        <polygon points="122,122 158,122 140,86" fill="#64748b"/>
+        <line x1="50" y1="62" x2="230" y2="62" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="140" cy="62" r="6" fill="#f59e0b"/>
+        <line x1="65" y1="62" x2="65" y2="88" stroke="#94a3b8" stroke-width="2.5"/>
+        <line x1="215" y1="62" x2="215" y2="88" stroke="#94a3b8" stroke-width="2.5"/>
+        <rect x="12" y="16" width="106" height="40" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+        <text x="65" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">${leftLabel}</text>
+        <rect x="162" y="16" width="106" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+        <text x="215" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">${rightLabel}</text>
+        <path d="M25,88 Q65,102 105,88 Z" fill="#cbd5e1"/>
+        <path d="M175,88 Q215,102 255,88 Z" fill="#cbd5e1"/>
+        <text x="140" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">Hai đĩa cân đang thăng bằng (=)</text>
+      </svg>
+    `;
+  }
+
+  function renderRulerSvg(startCm, endCm, maxCm = 14) {
+    const padX = 18;
+    const stepPx = 20;
+    const width = padX * 2 + maxCm * stepPx;
+    let ticks = '';
+    for (let i = 0; i <= maxCm; i++) {
+      const x = padX + i * stepPx;
+      ticks += `<line x1="${x}" y1="62" x2="${x}" y2="78" stroke="#1e293b" stroke-width="2"/>`;
+      ticks += `<text x="${x}" y="94" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">${i}</text>`;
+      if (i < maxCm) {
+        ticks += `<line x1="${x + stepPx / 2}" y1="62" x2="${x + stepPx / 2}" y2="71" stroke="#64748b" stroke-width="1.2"/>`;
+      }
+    }
+    const objX1 = padX + startCm * stepPx;
+    const objX2 = padX + endCm * stepPx;
+    return `
+      <svg width="${width}" height="106" viewBox="0 0 ${width} 106" style="max-width:100%;height:auto;" aria-label="Thước kẻ đo độ dài">
+        <rect x="${objX1}" y="22" width="${objX2 - objX1 - 12}" height="20" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+        <polygon points="${objX2 - 12},22 ${objX2},32 ${objX2 - 12},42" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+        <line x1="${objX1}" y1="42" x2="${objX1}" y2="62" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3"/>
+        <line x1="${objX2}" y1="32" x2="${objX2}" y2="62" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3"/>
+        <rect x="8" y="62" width="${width - 16}" height="38" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+        ${ticks}
+        <text x="${width - 16}" y="76" text-anchor="end" font-size="10" font-weight="800" fill="#92400e">cm</text>
+      </svg>
+    `;
+  }
+
+  function renderLineSegmentsSvg(labels) {
+    const startX = 35;
+    const gap = labels.length === 3 ? 105 : 72;
+    const endX = startX + (labels.length - 1) * gap;
+    const width = endX + 35;
+    const dots = labels
+      .map((lbl, idx) => {
+        const cx = startX + idx * gap;
+        return `
+          <circle cx="${cx}" cy="46" r="6" fill="#dc2626"/>
+          <text x="${cx}" y="28" text-anchor="middle" font-size="15" font-weight="900" fill="#1e3a8a">${lbl}</text>
+        `;
+      })
+      .join('');
+    return `
+      <svg width="${width}" height="74" viewBox="0 0 ${width} 74" aria-label="Các điểm trên đoạn thẳng">
+        <line x1="${startX}" y1="46" x2="${endX}" y2="46" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
   /* -------------------- 1. CỘNG TRỪ PHẠM VI 100 -------------------- */
 
   function genAddSub100(diff, forceChoice) {
@@ -391,6 +524,38 @@
             answer: String(ans),
             explain: `Tách ${b} = ${10 - a} + ${b - (10 - a)}. Ta có ${a} + ${10 - a} = 10, thêm ${b - (10 - a)} được ${ans}.`,
             hintHtml: `Mẹo tách số cho tròn 10: ${a} cần thêm <strong>${10 - a}</strong> để thành 10!`
+          };
+        },
+        () => {
+          // Chú ếch nhảy trên tia số
+          const start = randInt(12, 38);
+          const step1 = pick([10, 20]);
+          const step2 = randInt(3, 9);
+          const ans = start + step1 + step2;
+          return {
+            prompt: `Quan sát chú ếch nhảy trên tia số và tìm số ở vị trí dấu ?`,
+            visualHtml: renderNumberLineSvg(start, step1, step2, true),
+            type: !forceChoice && Math.random() < 0.45 ? 'input' : 'choice',
+            choices: buildNumericChoices(ans, [-10, 10, -1, 1, -2, 2]),
+            answer: String(ans),
+            explain: `Từ ${start} nhảy thêm ${step1} được ${start + step1}, nhảy tiếp ${step2} được ${ans}.`,
+            hintHtml: `Lấy số ở giữa (${start + step1}) cộng thêm ${step2}!`
+          };
+        },
+        () => {
+          // Đúng / Sai nhẩm qua 10
+          const a = randInt(7, 9), b = randInt(4, 9);
+          const real = a + b;
+          const isTrue = Math.random() < 0.5;
+          const shown = isTrue ? real : real + pick([-2, -1, 1, 2]);
+          return {
+            prompt: `Kiểm tra phép tính nhẩm: ${a} + ${b} = ${shown}. ĐÚNG hay SAI?`,
+            visualHtml: '',
+            type: 'truefalse',
+            choices: ['Đúng', 'Sai'],
+            answer: isTrue ? 'Đúng' : 'Sai',
+            explain: `${a} + ${b} = ${real}, nên ghi ${shown} là ${isTrue ? 'Đúng' : 'Sai'}.`,
+            hintHtml: `Thử tách ${b} để cộng cho tròn 10 với ${a} nhé!`
           };
         }
       ];
@@ -451,6 +616,43 @@
             answer: ans,
             explain: `Vế trái: ${a} + ${b} = ${left}. So sánh ${left} và ${right} ta được dấu "${ans}".`,
             hintHtml: `Tính kết quả của ${a} + ${b} trước, rồi so sánh với ${right}!`
+          };
+        },
+        () => {
+          // Tháp số 3 tầng
+          const botL = randInt(8, 22), botM = randInt(7, 20), botR = randInt(8, 22);
+          const midL = botL + botM, midR = botM + botR, top = midL + midR;
+          const missing = pick(['top', 'midR', 'botL']);
+          const ans = { top, midR, botL }[missing];
+          return {
+            prompt: `Giải Tháp Số bí ẩn! Tìm số thích hợp thay cho dấu ?`,
+            visualHtml: renderNumberPyramidSvg({ top, midL, midR, botL, botM, botR }, missing),
+            type: !forceChoice && Math.random() < 0.5 ? 'input' : 'choice',
+            choices: buildNumericChoices(ans, [-10, 10, -2, 2, -1, 1]),
+            answer: String(ans),
+            explain: missing === 'top'
+              ? `Ô đỉnh bằng tổng 2 ô tầng giữa: ${midL} + ${midR} = ${top}.`
+              : missing === 'midR'
+                ? `Ô giữa bên phải bằng tổng 2 ô dưới nó: ${botM} + ${botR} = ${midR}.`
+                : `Vì ${botL} + ${botM} = ${midL} nên ô cần tìm là ${midL} - ${botM} = ${botL}.`,
+            hintHtml: `Mỗi ô ở tầng trên bằng tổng 2 ô đỡ ngay bên dưới nó!`
+          };
+        },
+        () => {
+          // Bắt lỗi Robot quên nhớ 1
+          const u1 = randInt(5, 9), u2 = randInt(10 - u1, 9);
+          const t1 = randInt(2, 5), t2 = randInt(1, 8 - t1);
+          const a = t1 * 10 + u1, b = t2 * 10 + u2;
+          const real = a + b;
+          const forgotCarry = (t1 + t2) * 10 + ((u1 + u2) % 10);
+          return {
+            prompt: `Bạn Robot đặt tính bên dưới. Theo bé, bạn Robot làm ĐÚNG hay SAI?`,
+            visualHtml: renderVerticalMath(a, '+', b, forgotCarry),
+            type: 'truefalse',
+            choices: ['Đúng', 'Sai'],
+            answer: 'Sai',
+            explain: `Bạn Robot làm SAI vì ${u1} + ${u2} = ${u1 + u2} (phải nhớ 1 sang hàng chục), kết quả đúng là ${real}.`,
+            hintHtml: `Kiểm tra xem ${u1} + ${u2} có lớn hơn hoặc bằng 10 không — Robot có quên "nhớ 1" không nhé!`
           };
         }
       ];
@@ -531,6 +733,30 @@
             explain: `Kết quả đúng là ${a} + ${b} = ${real}. Vậy phép tính ghi ${shown} là ${isTrue ? 'Đúng' : 'Sai'}.`,
             hintHtml: `Hãy thử đặt tính cộng hàng đơn vị (${a % 10} + ${b % 10}) xem có nhớ không nhé!`
           };
+        },
+        () => {
+          // Cỗ máy biến đổi số 2 bước
+          const start = randInt(18, 45);
+          const add = randInt(12, 28);
+          const sub = randInt(8, 19);
+          const findInput = Math.random() < 0.45;
+          const out = start + add - sub;
+          const ans = findInput ? start : out;
+          return {
+            prompt: findInput
+              ? `Cỗ máy số cho ra kết quả ${out}. Hỏi số ban đầu đưa vào máy (?) là bao nhiêu?`
+              : `Đưa số ${start} vào cỗ máy biến đổi. Hỏi kết quả đi ra (?) là bao nhiêu?`,
+            visualHtml: renderMachineSvg(findInput ? '?' : start, `+ ${add}`, `- ${sub}`, findInput ? out : '?'),
+            type: !forceChoice && Math.random() < 0.5 ? 'input' : 'choice',
+            choices: buildNumericChoices(ans, [-10, 10, -2, 2, -5, 5]),
+            answer: String(ans),
+            explain: findInput
+              ? `Đi ngược từ cuối về đầu: ${out} + ${sub} = ${out + sub}, rồi ${out + sub} - ${add} = ${start}.`
+              : `Tính từ trái sang phải: ${start} + ${add} = ${start + add}, rồi ${start + add} - ${sub} = ${out}.`,
+            hintHtml: findInput
+              ? `Mẹo đi ngược: đổi dấu "- ${sub}" thành "+ ${sub}", rồi "+ ${add}" thành "- ${add}"!`
+              : `Thực hiện lần lượt từ trái sang phải qua từng bánh răng!`
+          };
         }
       ];
       return pick(templates)();
@@ -598,18 +824,24 @@
         };
       },
       () => {
-        // Cân hình biểu tượng (Tìm ẩn số logic)
-        const star = randInt(5, 14);
-        const tri = randInt(4, 15);
-        const sum2 = star + tri;
+        // Cân hình biểu tượng (Cân thăng bằng SVG)
+        const item = pick([
+          { icon: '🍎', name: 'quả táo' },
+          { icon: '🍊', name: 'quả cam' },
+          { icon: '🎁', name: 'hộp quà' }
+        ]);
+        const val = randInt(4, 14);
+        const weight = randInt(3, 12);
+        const total = val * 2 + weight;
         return {
-          prompt: `Biết: ⭐ + ⭐ = ${star * 2}  và  ⭐ + 🔺 = ${sum2}. Hỏi 🔺 bằng bao nhiêu?`,
-          visualHtml: `<div class="logic-cards"><span>⭐ + ⭐ = <strong>${star * 2}</strong></span><span>⭐ + 🔺 = <strong>${sum2}</strong></span></div>`,
+          prompt: `Cân đang thăng bằng! Biết 2 ${item.name} giống nhau. Hỏi 1 ${item.name} nặng bao nhiêu ki-lô-gam?`,
+          visualHtml: renderBalanceScaleSvg(`${item.icon}${item.icon} + ${weight} kg`, `${total} kg`),
           type: !forceChoice && Math.random() < 0.5 ? 'input' : 'choice',
-          choices: buildNumericChoices(tri, [-2, -1, 1, 2, 3, -3]),
-          answer: String(tri),
-          explain: `Vì ⭐ + ⭐ = ${star * 2} nên ⭐ = ${star}. Thay vào phép thứ hai: ${star} + 🔺 = ${sum2} → 🔺 = ${sum2} - ${star} = ${tri}.`,
-          hintHtml: `Bước 1: Tìm giá trị của 1 ngôi sao ⭐ (số nào cộng chính nó bằng ${star * 2}?).<br>Bước 2: Lấy ${sum2} trừ đi ⭐!`
+          choices: buildNumericChoices(val, [-2, -1, 1, 2, 3, -3]),
+          answer: String(val),
+          unit: 'kg',
+          explain: `2 ${item.name} nặng: ${total} - ${weight} = ${val * 2} kg. Vậy 1 ${item.name} nặng: ${val * 2} : 2 = ${val} kg.`,
+          hintHtml: `Bước 1: Bỏ quả cân ${weight} kg ở hai bên → lấy ${total} - ${weight}.<br>Bước 2: Chia đôi cho 2 ${item.name}!`
         };
       }
     ];
@@ -692,6 +924,21 @@
           };
         },
         () => {
+          // Tia số 100 - 1000
+          const start = randInt(2, 7) * 100;
+          const step = pick([20, 50]);
+          const ans = start + step * 2;
+          return {
+            prompt: `Quan sát tia số cách đều nhau và tìm số thích hợp ở vị trí dấu ?`,
+            visualHtml: renderNumberLineSvg(start, step, step, true),
+            type: !forceChoice && Math.random() < 0.45 ? 'input' : 'choice',
+            choices: buildNumericChoices(ans, [-step, step, -10, 10]),
+            answer: String(ans),
+            explain: `Mỗi vạch nhảy thêm ${step}: ${start} → ${start + step} → ${ans}.`,
+            hintHtml: `Cộng thêm ${step} vào số ở giữa (${start + step})!`
+          };
+        },
+        () => {
           // So sánh 2 số có 3 chữ số (cùng hàng trăm để rèn chú ý!)
           const h = randInt(2, 8);
           const a = h * 100 + randInt(10, 95);
@@ -705,6 +952,22 @@
             answer: ans,
             explain: `Cả hai số đều có ${h} trăm. So sánh hàng chục và đơn vị: ${a} ${ans} ${b}.`,
             hintHtml: `Hàng trăm bằng nhau (${h}), hãy so sánh chữ số hàng chục tiếp theo!`
+          };
+        },
+        () => {
+          // Đúng / Sai đọc - viết số 3 chữ số
+          const h = randInt(2, 9), o = randInt(1, 9);
+          const num = h * 100 + o;
+          const isTrue = Math.random() < 0.5;
+          const shown = isTrue ? String(num) : `${h}${o}0`;
+          return {
+            prompt: `Bạn Cú viết: "${h} trăm và ${o} đơn vị là số ${shown}". ĐÚNG hay SAI?`,
+            visualHtml: '',
+            type: 'truefalse',
+            choices: ['Đúng', 'Sai'],
+            answer: isTrue ? 'Đúng' : 'Sai',
+            explain: `${h} trăm, 0 chục, ${o} đơn vị viết đúng là ${num}. Vậy viết ${shown} là ${isTrue ? 'Đúng' : 'Sai'}.`,
+            hintHtml: `Không có hàng chục tức là chữ số hàng chục bằng <strong>0</strong> (nằm ở giữa)!`
           };
         }
       ];
@@ -862,6 +1125,19 @@
 
   function genAddSub1000(diff, forceChoice) {
     if (diff === 'easy') {
+      if (Math.random() < 0.35) {
+        const botL = randInt(1, 3) * 100, botM = randInt(1, 3) * 100, botR = randInt(1, 3) * 100;
+        const midL = botL + botM, midR = botM + botR, top = midL + midR;
+        return {
+          prompt: `Giải Tháp Số tròn trăm! Tìm số ở đỉnh tháp (?):`,
+          visualHtml: renderNumberPyramidSvg({ top, midL, midR, botL, botM, botR }, 'top'),
+          type: !forceChoice && Math.random() < 0.4 ? 'input' : 'choice',
+          choices: buildNumericChoices(top, [-100, 100, -200, 200]),
+          answer: String(top),
+          explain: `Ô đỉnh bằng tổng hai ô tầng giữa: ${midL} + ${midR} = ${top}.`,
+          hintHtml: `Cộng ${midL / 100} trăm + ${midR / 100} trăm rồi viết thêm 2 số 0!`
+        };
+      }
       const a = randInt(1, 6) * 100;
       const b = randInt(1, 9 - a / 100) * 100;
       const isAdd = Math.random() < 0.55;
@@ -957,6 +1233,20 @@
             explain: `Số cần tìm là: ${sum} - ${b} = ${x}.`,
             hintHtml: `Lấy tổng (${sum}) trừ đi số đã biết (${b}).`
           };
+        },
+        () => {
+          // Tháp số phạm vi 1000
+          const botL = randInt(110, 240), botM = randInt(105, 220), botR = randInt(110, 240);
+          const midL = botL + botM, midR = botM + botR, top = midL + midR;
+          return {
+            prompt: `Giải Tháp Số phạm vi 1000! Tìm số ở ô dấu ?`,
+            visualHtml: renderNumberPyramidSvg({ top, midL, midR, botL, botM, botR }, 'midL'),
+            type: !forceChoice && Math.random() < 0.45 ? 'input' : 'choice',
+            choices: buildNumericChoices(midL, [-100, 100, -10, 10, -2, 2]),
+            answer: String(midL),
+            explain: `Ô giữa bên trái bằng tổng 2 ô bên dưới: ${botL} + ${botM} = ${midL}.`,
+            hintHtml: `Cộng ${botL} + ${botM} (hoặc lấy ${top} - ${midR}).`
+          };
         }
       ];
       return pick(templates)();
@@ -1026,6 +1316,48 @@
 
   function genMulDiv(diff, forceChoice) {
     if (diff === 'easy') {
+      const roll = Math.random();
+      if (roll < 0.32) {
+        // Phép chia bảng 2 hoặc 5 trực quan bằng đĩa quà
+        const table = pick([2, 5]);
+        const q = randInt(2, 6);
+        const total = table * q;
+        const emoji = pick(['🍬', '🍪', '🍓', '⭐']);
+        const plates = Array.from({ length: table }, () =>
+          `<span style="background:#fff;border:2px solid #86efac;padding:6px 10px;border-radius:12px;">🍽️ ${emoji.repeat(q)}</span>`
+        ).join(' ');
+        return {
+          prompt: `Chia đều ${total} chiếc vào ${table} đĩa. Mỗi đĩa có mấy chiếc? (${total} : ${table} = ?)`,
+          visualHtml: `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">${plates}</div>`,
+          type: !forceChoice && Math.random() < 0.45 ? 'input' : 'choice',
+          choices: buildNumericChoices(q, [-1, 1, -2, 2]),
+          answer: String(q),
+          explain: `Chia đều ${total} vào ${table} đĩa, mỗi đĩa được ${q} chiếc (${total} : ${table} = ${q}).`,
+          hintHtml: `Đếm số hình trên 1 chiếc đĩa hoặc nhẩm ${table} × ? = ${total}!`
+        };
+      }
+      if (roll < 0.58) {
+        // Chuyển tổng các số hạng bằng nhau thành phép nhân
+        const val = pick([2, 3, 4, 5]);
+        const count = randInt(3, 6);
+        const sumExpr = Array.from({ length: count }, () => val).join(' + ');
+        const ans = `${val} × ${count}`;
+        const wrongs = shuffle(Array.from(new Set([
+          `${val} × ${count + 1}`,
+          `${val} × ${count - 1}`,
+          `${val + 1} × ${count}`,
+          `${count} + ${val}`
+        ]))).slice(0, 3);
+        return {
+          prompt: `Viết tổng sau thành phép nhân tương ứng:  ${sumExpr}`,
+          visualHtml: '',
+          type: 'choice',
+          choices: shuffle([ans, ...wrongs]),
+          answer: ans,
+          explain: `Số ${val} được lấy ${count} lần, ta viết thành phép nhân ${val} × ${count}.`,
+          hintHtml: `Đếm xem số <strong>${val}</strong> xuất hiện mấy lần nhé!`
+        };
+      }
       const table = pick([2, 5]);
       const mult = randInt(2, 9);
       const ans = table * mult;
@@ -1048,6 +1380,22 @@
     }
 
     if (diff === 'medium') {
+      if (Math.random() < 0.28) {
+        // Cỗ máy nhân/chia
+        const table = pick([2, 3, 4, 5]);
+        const q = randInt(3, 8);
+        const add = randInt(3, 12);
+        const ans = table * q + add;
+        return {
+          prompt: `Đưa số ${q} qua Cỗ Máy Toán Học. Kết quả đi ra (?) là bao nhiêu?`,
+          visualHtml: renderMachineSvg(q, `× ${table}`, `+ ${add}`, '?'),
+          type: !forceChoice && Math.random() < 0.45 ? 'input' : 'choice',
+          choices: buildNumericChoices(ans, [-table, table, -2, 2, -5, 5]),
+          answer: String(ans),
+          explain: `${q} × ${table} = ${table * q}, rồi ${table * q} + ${add} = ${ans}.`,
+          hintHtml: `Bước 1: Lấy ${q} × ${table}. Bước 2: Cộng thêm ${add}.`
+        };
+      }
       const isDiv = Math.random() < 0.5;
       const table = pick([2, 3, 4, 5]);
       const q = randInt(2, 9);
@@ -1131,6 +1479,23 @@
             answer: String(table),
             explain: `Muốn tìm số chia, ta lấy số bị chia chia cho thương: ${prod} : ${q} = ${table}.`,
             hintHtml: `Mấy nhân với ${q} thì bằng ${prod}?`
+          };
+        },
+        () => {
+          // Bắt lỗi thứ tự thực hiện phép tính của Robot
+          const a = randInt(3, 8);
+          const b = pick([2, 3, 4, 5]);
+          const c = randInt(3, 7);
+          const wrongAns = (a + b) * c;
+          const rightAns = a + b * c;
+          return {
+            prompt: `Bạn Robot tính: "${a} + ${b} × ${c} = ${wrongAns}". Theo bé bạn Robot làm ĐÚNG hay SAI?`,
+            visualHtml: `<div class="compare-expr"><span>${a} + ${b} × ${c} = ${wrongAns}</span></div>`,
+            type: 'truefalse',
+            choices: ['Đúng', 'Sai'],
+            answer: 'Sai',
+            explain: `Bạn Robot SAI vì đã cộng trước khi nhân! Quy tắc đúng: nhân trước ${b} × ${c} = ${b * c}, rồi cộng ${a} được ${rightAns}.`,
+            hintHtml: `Nhớ quy tắc: <strong>Nhân chia trước, cộng trừ sau</strong> nhé!`
           };
         }
       ];
@@ -1367,6 +1732,21 @@
             explain: `Sau khi cho Bình, An còn ${total} - ${give} = ${total - give} (viên). Sau khi thêm ${buy} viên, An có ${total - give} + ${buy} = ${ans} (viên).`,
             hintHtml: `Thực hiện lần lượt: ${total} - ${give} + ${buy}.`
           };
+        },
+        () => {
+          // Chia đều vào đĩa rồi thêm vào 1 đĩa
+          const plates = pick([2, 3, 4, 5]);
+          const each = randInt(3, 7);
+          const extra = randInt(2, 6);
+          const total = plates * each;
+          return {
+            prompt: `Mẹ chia đều ${total} chiếc bánh vào ${plates} đĩa. Sau đó mẹ đặt thêm ${extra} chiếc bánh vào một đĩa. Hỏi đĩa đó có bao nhiêu chiếc bánh?`,
+            unit: 'chiếc bánh',
+            ans: each + extra,
+            spread: [-2, 2, -1, 1, 3],
+            explain: `Bước 1: Mỗi đĩa lúc đầu có ${total} : ${plates} = ${each} (chiếc). Bước 2: Sau khi đặt thêm có ${each} + ${extra} = ${each + extra} (chiếc).`,
+            hintHtml: `Tìm số bánh trên mỗi đĩa trước (${total} : ${plates}), rồi cộng thêm ${extra}!`
+          };
         }
       ];
       return formatWordQuestion(pick(templates)(), forceChoice, 0.5);
@@ -1460,6 +1840,19 @@
       const hour = randInt(1, 12);
       const minute = pick([0, 30]);
       const label = minute === 0 ? `${hour} giờ đúng` : `${hour} giờ 30 phút`;
+      if (!forceChoice && Math.random() < 0.4) {
+        const initHour = (hour % 12) + 1;
+        return {
+          prompt: `Hãy xoay kim đồng hồ để chỉ đúng: ${label}`,
+          visualHtml: '',
+          type: 'clock-set',
+          initialTime: `${initHour}:00`,
+          stepMinutes: 30,
+          answer: `${hour}:${String(minute).padStart(2, '0')}`,
+          explain: `Kim ngắn chỉ ${minute === 0 ? `đúng số ${hour}` : `giữa số ${hour} và ${(hour % 12) + 1}`}, kim dài chỉ số ${minute === 0 ? '12' : '6'} là ${label}.`,
+          hintHtml: `Dùng nút giờ và nút phút bên dưới đồng hồ! Lưu ý: 30 phút là kim dài chỉ số 6.`
+        };
+      }
       const wrongs = [
         `${(hour % 12) + 1} giờ ${minute === 0 ? 'đúng' : '30 phút'}`,
         `${hour} giờ ${minute === 0 ? '30 phút' : '15 phút'}`,
@@ -1477,6 +1870,22 @@
     }
 
     if (diff === 'medium') {
+      if (!forceChoice && Math.random() < 0.35) {
+        const hour = randInt(1, 12);
+        const minute = pick([15, 30, 45]);
+        const label = `${hour} giờ ${minute} phút`;
+        const initHour = (hour % 12) + 1;
+        return {
+          prompt: `Chỉnh đồng hồ tương tác chỉ đúng: ${label}`,
+          visualHtml: '',
+          type: 'clock-set',
+          initialTime: `${initHour}:00`,
+          stepMinutes: 15,
+          answer: `${hour}:${String(minute).padStart(2, '0')}`,
+          explain: `Kim ngắn qua số ${hour} một chút, kim dài chỉ số ${minute / 5} (${minute} phút) → ${label}.`,
+          hintHtml: `Số 3 là 15 phút, số 6 là 30 phút, số 9 là 45 phút.`
+        };
+      }
       if (Math.random() < 0.6) {
         const hour = randInt(1, 11);
         const minute = pick([15, 30, 45]);
@@ -1574,6 +1983,42 @@
             explain: `Để đổi giờ chiều/tối sang hệ 12 giờ, ta lấy ${h24} - 12 = ${pmHour}. Vậy ${h24}:00 là ${label}.`,
             hintHtml: `Mẹo hay: Lấy số giờ trên đồng hồ điện tử trừ đi <strong>12</strong>!`
           };
+        },
+        () => {
+          // Chỉnh đồng hồ từng 5 phút hoặc sắp xếp mốc giờ trong ngày
+          if (!forceChoice && Math.random() < 0.55) {
+            const slots = [
+              { label: '7 giờ sáng', val: 7 * 60 },
+              { label: '11 giờ 30 phút trưa', val: 11 * 60 + 30 },
+              { label: '14 giờ chiều', val: 14 * 60 },
+              { label: '20 giờ tối', val: 20 * 60 }
+            ];
+            const asc = Math.random() < 0.65;
+            const sorted = slots.slice().sort((a, b) => (asc ? a.val - b.val : b.val - a.val)).map((s) => s.label);
+            return {
+              prompt: `Chạm lần lượt để sắp xếp các thời điểm trong ngày ${asc ? 'TỪ SỚM ĐẾN MUỘN' : 'TỪ MUỘN ĐẾN SỚM'}:`,
+              visualHtml: '',
+              type: 'order',
+              orderDir: asc ? 'asc' : 'desc',
+              choices: shuffle(slots.map((s) => s.label)),
+              answer: sorted.join(','),
+              explain: `Thứ tự đúng là: ${sorted.join(' → ')}.`,
+              hintHtml: `Đổi tất cả sang hệ 24 giờ (14 giờ chiều = 14:00, 20 giờ tối = 20:00) rồi so sánh!`
+            };
+          }
+          const h = randInt(2, 10);
+          const m = pick([10, 20, 25, 35, 40, 50]);
+          const label = `${h} giờ ${m} phút`;
+          const wrongs = [`${h} giờ ${(m + 10) % 60 || 5} phút`, `${(h % 12) + 1} giờ ${m} phút`, `${h} giờ ${m - 5} phút`];
+          return {
+            prompt: `Quan sát đồng hồ và cho biết đồng hồ chỉ mấy giờ?`,
+            visualHtml: renderClockSvg(h, m),
+            type: 'choice',
+            choices: shuffle([label, ...wrongs]),
+            answer: label,
+            explain: `Kim dài chỉ số ${m / 5} ứng với 5 × ${m / 5} = ${m} phút → ${label}.`,
+            hintHtml: `Đếm cách 5 phút cho mỗi số trên mặt đồng hồ!`
+          };
         }
       ];
       // Đảm bảo format chuẩn cho template 1 nếu type là input vs choice
@@ -1649,6 +2094,38 @@
           explain: `Từ ${h1} giờ ${m1} phút đến ${h2} giờ đúng là ${60 - m1} phút. Từ ${h2} giờ đến ${h2} giờ ${m2} phút thêm ${m2} phút. Tổng cộng: ${60 - m1} + ${m2} = ${addMin} phút.`,
           hintHtml: `Tính số phút còn thiếu để tròn ${h2} giờ (60 - ${m1}), rồi cộng thêm ${m2} phút nữa!`
         };
+      },
+      () => {
+        // Chỉnh đồng hồ sau khoảng thời gian trôi qua
+        const h1 = randInt(1, 9);
+        const m1 = pick([15, 20, 30, 40]);
+        const addMin = pick([25, 30, 35]);
+        const total = m1 + addMin;
+        const h2 = ((h1 - 1 + Math.floor(total / 60)) % 12) + 1;
+        const m2 = total % 60;
+        const targetLabel = `${h2} giờ ${m2 === 0 ? 'đúng' : `${m2} phút`}`;
+        if (!forceChoice) {
+          return {
+            prompt: `Bây giờ là ${h1} giờ ${m1} phút. Hãy chỉnh đồng hồ đến thời điểm SAU ${addMin} phút nữa!`,
+            visualHtml: '',
+            type: 'clock-set',
+            initialTime: `${h1}:${String(m1).padStart(2, '0')}`,
+            stepMinutes: 5,
+            answer: `${h2}:${String(m2).padStart(2, '0')}`,
+            explain: `${h1} giờ ${m1} phút + ${addMin} phút = ${targetLabel}.`,
+            hintHtml: `Đồng hồ đang ở sẵn ${h1} giờ ${m1} phút, bé bấm thêm đúng ${addMin} phút nhé!`
+          };
+        }
+        const wrongs = [`${h2} giờ ${(m2 + 10) % 60 || 5} phút`, `${(h2 % 12) + 1} giờ ${m2 || 5} phút`, `${h1} giờ ${(m1 + 15) % 60} phút`];
+        return {
+          prompt: `Bây giờ là ${h1} giờ ${m1} phút. Sau ${addMin} phút nữa là mấy giờ?`,
+          visualHtml: renderClockSvg(h1, m1),
+          type: 'choice',
+          choices: shuffle([targetLabel, ...wrongs]),
+          answer: targetLabel,
+          explain: `${h1} giờ ${m1} phút cộng thêm ${addMin} phút là ${targetLabel}.`,
+          hintHtml: `Cộng số phút: ${m1} + ${addMin} = ${total} phút (60 phút = 1 giờ).`
+        };
       }
     ];
     return pick(templates)();
@@ -1658,7 +2135,21 @@
 
   function genGeometryMeasure(diff, forceChoice) {
     if (diff === 'easy') {
-      if (Math.random() < 0.5) {
+      const roll = Math.random();
+      if (roll < 0.3) {
+        const len = randInt(4, 11);
+        return {
+          prompt: `Quan sát thước kẻ và cho biết chiếc bút chì dài bao nhiêu xăng-ti-mét?`,
+          visualHtml: renderRulerSvg(0, len, 13),
+          type: !forceChoice && Math.random() < 0.45 ? 'input' : 'choice',
+          choices: buildNumericChoices(len, [-1, 1, -2, 2]),
+          answer: String(len),
+          unit: 'cm',
+          explain: `Đầu bút chì ở vạch 0, mũi bút chì ở vạch ${len}. Vậy bút chì dài ${len} cm.`,
+          hintHtml: `Nhìn xem đầu nhọn của bút chì chạm vào vạch số mấy trên thước nhé!`
+        };
+      }
+      if (roll < 0.65) {
         const dm = randInt(2, 9);
         const ans = dm * 10;
         return {
@@ -1708,6 +2199,34 @@
 
     if (diff === 'medium') {
       const templates = [
+        () => {
+          // Thước kẻ đặt lệch vạch 0!
+          const start = randInt(2, 5);
+          const len = randInt(4, 8);
+          const end = start + len;
+          return {
+            prompt: `Cẩn thận kẻo nhầm! Chiếc bút chì đặt từ vạch ${start} cm đến vạch ${end} cm. Bút chì dài bao nhiêu cm?`,
+            visualHtml: renderRulerSvg(start, end, 14),
+            type: !forceChoice && Math.random() < 0.5 ? 'input' : 'choice',
+            choices: buildNumericChoices(len, [start, -1, 1, -2, 2]),
+            answer: String(len),
+            unit: 'cm',
+            explain: `Vì đầu bút không đặt ở vạch 0 nên ta lấy vạch cuối trừ vạch đầu: ${end} - ${start} = ${len} (cm).`,
+            hintHtml: `Không phải ${end} cm đâu! Lấy số ở đầu nhọn (${end}) <strong>trừ đi</strong> số ở đuôi bút (${start}).`
+          };
+        },
+        () => {
+          // Đếm đoạn thẳng trên 3 điểm thẳng hàng
+          return {
+            prompt: `Trên hình vẽ có 3 điểm A, B, C thẳng hàng. Có tất cả bao nhiêu ĐOẠN THẲNG?`,
+            visualHtml: renderLineSegmentsSvg(['A', 'B', 'C']),
+            type: 'choice',
+            choices: ['1', '2', '3', '4'],
+            answer: '3',
+            explain: `Có 3 đoạn thẳng là: AB, BC và đoạn dài AC.`,
+            hintHtml: `Đừng quên đoạn thẳng dài nối từ A đến C nhé!`
+          };
+        },
         () => {
           const a = randInt(4, 12), b = randInt(4, 12), c = randInt(4, 12);
           const ans = a + b + c;
@@ -1821,6 +2340,38 @@
             explain: `Tổng số lít nước là: ${can1} + ${can2} = ${ans} (lít).`,
             hintHtml: `Cộng số lít ở cả hai can lại: ${can1} + ${can2}.`
           };
+        },
+        () => {
+          if (!forceChoice) {
+            const items = [
+              { label: '95 cm', cm: 95 },
+              { label: '1 m 5 cm', cm: 105 },
+              { label: '12 dm', cm: 120 },
+              { label: '1 m 35 cm', cm: 135 }
+            ];
+            const asc = Math.random() < 0.65;
+            const sorted = items.slice().sort((a, b) => (asc ? a.cm - b.cm : b.cm - a.cm)).map((i) => i.label);
+            return {
+              prompt: `Chạm lần lượt để sắp xếp các độ dài ${asc ? 'TỪ NGẮN ĐẾN DÀI' : 'TỪ DÀI ĐẾN NGẮN'}:`,
+              visualHtml: '',
+              type: 'order',
+              orderDir: asc ? 'asc' : 'desc',
+              choices: shuffle(items.map((i) => i.label)),
+              answer: sorted.join(','),
+              explain: `Đổi ra cm: 95 cm; 1 m 5 cm = 105 cm; 12 dm = 120 cm; 1 m 35 cm = 135 cm. Thứ tự: ${sorted.join(' → ')}.`,
+              hintHtml: `Đổi tất cả các độ dài ra cùng đơn vị <strong>cm</strong> trước khi xếp (1 dm = 10 cm, 1 m = 100 cm)!`
+            };
+          }
+          const dm = randInt(11, 18);
+          return {
+            prompt: `Đổi đơn vị đo: ${dm} dm = ? cm`,
+            visualHtml: '',
+            type: 'choice',
+            choices: buildNumericChoices(dm * 10, [-10, 10, -20, 20]),
+            answer: String(dm * 10),
+            explain: `1 dm = 10 cm → ${dm} dm = ${dm * 10} cm.`,
+            hintHtml: `Nhân ${dm} với 10.`
+          };
         }
       ];
       return pick(templates)();
@@ -1896,6 +2447,18 @@
         };
       },
       () => {
+        // Đếm đoạn thẳng nâng cao (4 điểm A-B-C-D thẳng hàng)
+        return {
+          prompt: `Thử thách đếm nhanh! Trên hình có 4 điểm A, B, C, D thẳng hàng. Có tất cả bao nhiêu ĐOẠN THẲNG?`,
+          visualHtml: renderLineSegmentsSvg(['A', 'B', 'C', 'D']),
+          type: 'choice',
+          choices: ['3', '4', '5', '6'],
+          answer: '6',
+          explain: `Có 3 đoạn đơn (AB, BC, CD), 2 đoạn ghép đôi (AC, BD) và 1 đoạn dài (AD). Tổng = 3 + 2 + 1 = 6 đoạn thẳng.`,
+          hintHtml: `Đếm theo nhóm: 3 đoạn ngắn + 2 đoạn vừa + 1 đoạn dài nhất!`
+        };
+      },
+      () => {
         // Bài toán ngược chu vi tam giác
         const a = randInt(6, 12);
         const b = randInt(7, 14);
@@ -1920,6 +2483,24 @@
 
   function genMoneyStats(diff, forceChoice) {
     if (diff === 'easy') {
+      if (!forceChoice && Math.random() < 0.45) {
+        const goods = [
+          { icon: '✏️', name: 'chiếc bút chì', price: pick([6000, 7000, 8000, 9000]) },
+          { icon: '📓', name: 'quyển vở ô ly', price: pick([11000, 12000, 13000, 15000]) },
+          { icon: '🍦', name: 'que kem mát lạnh', price: pick([10000, 12000, 14000]) }
+        ];
+        const g = pick(goods);
+        return {
+          prompt: `Siêu thị nhí! Bé hãy chọn các tờ tiền để trả vừa đủ ${formatVnd(g.price)} mua một ${g.name}:`,
+          visualHtml: `<div class="shop-tag-card"><span class="shop-tag-emoji">${g.icon}</span><div><strong>${g.name}</strong><div class="shop-tag-price">Giá: ${formatVnd(g.price)}</div></div></div>`,
+          type: 'money-pay',
+          targetAmount: g.price,
+          billChoices: [1000, 2000, 5000, 10000],
+          answer: String(g.price),
+          explain: `Bé chọn các tờ tiền có tổng đúng bằng ${formatVnd(g.price)} là vừa đủ nhé!`,
+          hintHtml: `Bấm vào các tờ tiền mệnh giá lớn trước (10.000đ, 5.000đ), rồi thêm các tờ nhỏ cho đủ ${formatVnd(g.price)}!`
+        };
+      }
       const pool = [1000, 2000, 5000, 10000];
       const b1 = pick(pool);
       const b2 = pick(pool);
@@ -1939,6 +2520,24 @@
     }
 
     if (diff === 'medium') {
+      if (!forceChoice && Math.random() < 0.35) {
+        const price = pick([16000, 18000, 23000, 27000, 32000]);
+        const item = pick([
+          { icon: '🎨', name: 'hộp sáp màu' },
+          { icon: '🧸', name: 'chú gấu bông nhỏ' },
+          { icon: '📚', name: 'cuốn truyện tranh' }
+        ]);
+        return {
+          prompt: `Siêu thị nhí! Chọn các tờ tiền trả đúng ${formatVnd(price)} để mua ${item.name}:`,
+          visualHtml: `<div class="shop-tag-card"><span class="shop-tag-emoji">${item.icon}</span><div><strong>${item.name}</strong><div class="shop-tag-price">Giá: ${formatVnd(price)}</div></div></div>`,
+          type: 'money-pay',
+          targetAmount: price,
+          billChoices: [1000, 2000, 5000, 10000, 20000],
+          answer: String(price),
+          explain: `Tổng giá trị các tờ tiền đã chọn phải đúng bằng ${formatVnd(price)}.`,
+          hintHtml: `Thử tách ${price / 1000} nghìn thành 20 + ... hoặc 10 + 5 + ... rồi chọn tờ tiền tương ứng!`
+        };
+      }
       const items = [
         { label: 'Quả Táo', icon: '🍎', count: randInt(3, 8) },
         { label: 'Quả Cam', icon: '🍊', count: randInt(3, 8) },
@@ -1980,6 +2579,21 @@
     }
 
     if (diff === 'hard') {
+      if (!forceChoice && Math.random() < 0.4) {
+        const p1 = pick([12000, 15000, 18000]);
+        const p2 = pick([7000, 9000, 11000]);
+        const total = p1 + p2;
+        return {
+          prompt: `Bé mua 1 hộp sữa (${formatVnd(p1)}) và 1 cái bánh (${formatVnd(p2)}). Hãy chọn các tờ tiền để trả vừa đủ tổng tiền!`,
+          visualHtml: `<div class="money-row"><div class="money-bill" style="background:#f8fafc;color:#0f172a;">🥛 Sữa: ${formatVnd(p1)}</div><div class="money-bill" style="background:#f8fafc;color:#0f172a;">🥐 Bánh: ${formatVnd(p2)}</div></div>`,
+          type: 'money-pay',
+          targetAmount: total,
+          billChoices: [1000, 2000, 5000, 10000, 20000],
+          answer: String(total),
+          explain: `Tổng tiền 2 món là ${formatVnd(p1)} + ${formatVnd(p2)} = ${formatVnd(total)}.`,
+          hintHtml: `Bước 1: Cộng giá hai món lại (${p1 / 1000} + ${p2 / 1000} nghìn).<br>Bước 2: Chọn các tờ tiền cho đủ tổng đó!`
+        };
+      }
       const paid = pick([20000, 50000]);
       const price = paid === 20000 ? pick([8000, 12000, 14000, 15000]) : pick([25000, 32000, 35000, 42000]);
       const change = paid - price;
@@ -2235,6 +2849,10 @@
       visualHtml: q.visualHtml || '',
       type: q.type,
       orderDir: q.orderDir || '',
+      initialTime: q.initialTime || '',
+      stepMinutes: q.stepMinutes || 0,
+      targetAmount: q.targetAmount || 0,
+      billChoices: q.billChoices || [],
       choices: q.choices || [],
       answer: normalizedAnswer,
       unit: q.unit || '',
@@ -2251,6 +2869,24 @@
     return generateQuestion(topicId, difficulty, options);
   }
 
+  function generateTreasureQuestions(difficulty = 'medium') {
+    const pickUntil = (topicId, diff, predicate) => {
+      for (let i = 0; i < 40; i++) {
+        const q = generateQuestion(topicId, diff);
+        if (predicate(q)) return q;
+      }
+      return generateQuestion(topicId, diff);
+    };
+    const q1 = Math.random() < 0.5
+      ? pickUntil('time-calendar', difficulty, (q) => q.type === 'clock-set')
+      : pickUntil('geometry-measure', difficulty === 'easy' ? 'medium' : difficulty, (q) => q.visualHtml.includes('Thước kẻ') || q.type === 'order');
+    const q2 = pickUntil('add-sub-100', difficulty === 'easy' ? 'medium' : difficulty, (q) =>
+      q.visualHtml.includes('Tháp số') || q.visualHtml.includes('Cỗ máy') || q.visualHtml.includes('Cân thăng bằng')
+    );
+    const q3 = pickUntil('money-stats', difficulty, (q) => q.type === 'money-pay');
+    return [q1, q2, q3];
+  }
+
   global.MathCurriculum = {
     TOPICS,
     BADGES,
@@ -2259,8 +2895,12 @@
     SHOP_THEMES,
     HERO_NAMES,
     DIFF_LABELS,
+    renderClockSvg,
+    formatVnd,
+    BILL_STYLES,
     getTowerDifficulty,
     generateQuestion,
-    generateMixedQuestion
+    generateMixedQuestion,
+    generateTreasureQuestions
   };
 })(window);

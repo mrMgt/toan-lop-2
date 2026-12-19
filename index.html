@@ -51,6 +51,7 @@
     </div>
 
     <div class="topbar-actions">
+      <button id="shopBtn" class="icon-btn" title="Cửa hàng đổi sao" aria-label="Cửa hàng đổi sao">🛍️</button>
       <button id="soundToggleBtn" class="icon-btn" title="Bật/Tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button>
       <button id="parentBtn" class="icon-btn" title="Bảng cho phụ huynh" aria-label="Bảng cho phụ huynh">👨‍👩‍👧</button>
       <button id="profileBtn" class="icon-btn" title="Hồ sơ & Thống kê học tập" aria-label="Hồ sơ và thống kê">📊</button>
@@ -69,6 +70,9 @@
           <div class="hero-quick-actions">
             <button id="quickAdventureBtn" class="btn btn-primary btn-lg">
               <span>⚔️</span> Vào Đấu Trường Ngay
+            </button>
+            <button id="startTreasureBtn" class="btn btn-tower btn-lg">
+              <span>🏴‍☠️</span> <span id="treasureBtnText">Rương Kho Báu Hôm Nay (+30 ⭐)</span>
             </button>
             <button id="reviewMistakesBtn" class="btn btn-warning btn-lg hidden">
               <span>🛠️</span> Ôn Câu Làm Sai (<span id="mistakeCountBadge">0</span>)
@@ -302,6 +306,29 @@
             </div>
           </div>
 
+          <!-- Khu vực trả lời Chỉnh Đồng Hồ tương tác -->
+          <div id="clockSetArea" class="interactive-area hidden">
+            <div id="clockSetVisual" class="clock-interactive-stage"></div>
+            <div id="clockControls" class="clock-controls"></div>
+            <button id="submitClockBtn" type="button" class="btn btn-primary btn-lg">Kiểm Tra Đồng Hồ ✓</button>
+          </div>
+
+          <!-- Khu vực trả lời Chọn Tiền Trả Hàng (Siêu thị nhí) -->
+          <div id="moneyPayArea" class="interactive-area hidden">
+            <div class="money-wallet-box">
+              <div class="money-wallet-header">
+                <span>👛 Ví bé đã chọn: <strong id="moneySelectedTotal">0đ</strong></span>
+                <button id="clearBillsBtn" type="button" class="btn-mini">Xóa ví</button>
+              </div>
+              <div id="selectedBillsRow" class="money-row money-selected-row">
+                <span class="money-empty-hint">Chạm vào tờ tiền bên dưới để bỏ vào ví...</span>
+              </div>
+            </div>
+            <div class="money-tray-label">💵 Chọn các tờ tiền:</div>
+            <div id="moneyTray" class="money-tray"></div>
+            <button id="submitMoneyBtn" type="button" class="btn btn-primary btn-lg">Trả Tiền ✓</button>
+          </div>
+
           <!-- Phản hồi kết quả & Nút tiếp theo -->
           <div id="feedbackBanner" class="feedback-banner hidden">
             <div class="feedback-text-wrap">
@@ -431,6 +458,28 @@
       <div class="profile-footer">
         <small>Dữ liệu học tập được lưu tự động ngay trên trình duyệt của bé.</small>
         <button id="resetProgressBtn" class="btn btn-danger-outline">🗑️ Đặt lại tiến độ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CỬA HÀNG ĐỔI SAO -->
+  <div id="shopModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card profile-card">
+      <div class="modal-header-row">
+        <h2>🛍️ Cửa Hàng Đổi Sao</h2>
+        <button id="closeShopBtn" class="icon-btn" aria-label="Đóng">✕</button>
+      </div>
+      <div class="shop-balance-banner">
+        <span>Ngôi sao hiện có của bé:</span>
+        <strong>⭐ <span id="shopStarsBalance">0</span></strong>
+      </div>
+      <div class="shop-section">
+        <h3>🐾 Nhân Vật Đồng Hành</h3>
+        <div id="shopHeroesGrid" class="shop-grid"></div>
+      </div>
+      <div class="shop-section">
+        <h3>🎨 Giao Diện Vương Quốc</h3>
+        <div id="shopThemesGrid" class="shop-grid"></div>
       </div>
     </div>
   </div>

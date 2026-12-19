@@ -33,6 +33,14 @@
       name: 'Nhầm thứ tự sắp xếp',
       tip: 'Hãy so sánh chữ số hàng cao nhất trước (hàng trăm), rồi mới tới hàng chục.'
     },
+    'time-logic': {
+      name: 'Nhầm giờ / phút trên đồng hồ',
+      tip: 'Kiểm tra lại: kim ngắn chỉ giờ, kim dài chỉ phút (mỗi số trên đồng hồ tương ứng 5 phút).'
+    },
+    'money-logic': {
+      name: 'Nhầm khi cộng mệnh giá tiền',
+      tip: 'Hãy cộng các tờ tiền lớn trước (10.000đ, 5.000đ), rồi cộng thêm các tờ nhỏ cho vừa đủ nhé.'
+    },
     other: {
       name: 'Cần xem lại cách làm',
       tip: 'Mình đọc kỹ đề và dùng bảng nháp hoặc gợi ý từng bước để làm lại nhé.'
@@ -48,6 +56,8 @@
     const type = question && question.type;
     if (type === 'compare' || type === 'truefalse') return 'compare-logic';
     if (type === 'order') return 'order-logic';
+    if (type === 'clock-set') return 'time-logic';
+    if (type === 'money-pay') return 'money-logic';
 
     const correctDigits = digitsOnly(question && question.answer);
     const givenDigits = digitsOnly(userAnswer);
@@ -268,6 +278,46 @@
     return tips.slice(0, 3);
   }
 
+  /* -------------------- Bảo toàn & nâng cấp state tiến độ cũ -------------------- */
+
+  function uniqueStrings(list, fallback) {
+    const arr = Array.isArray(list) ? list : fallback;
+    return Array.from(new Set(arr.filter((v) => typeof v === 'string' && v)));
+  }
+
+  function migrateProgressState(parsed, base, validDifficulties) {
+    const src = parsed && typeof parsed === 'object' ? parsed : {};
+    const merged = Object.assign({}, base, src);
+    merged.topicStats = Object.assign({}, base.topicStats, src.topicStats || {});
+    merged.unlockedBadges = uniqueStrings(src.unlockedBadges, []);
+    merged.mistakesQueue = Array.isArray(src.mistakesQueue) ? src.mistakesQueue : [];
+    merged.mistakeTypes = src.mistakeTypes && typeof src.mistakeTypes === 'object' ? src.mistakeTypes : {};
+    merged.dailyLog = src.dailyLog && typeof src.dailyLog === 'object' ? src.dailyLog : {};
+    merged.confidence = Object.assign({}, base.confidence, src.confidence || {});
+    merged.gentleMode = src.gentleMode === undefined ? true : Boolean(src.gentleMode);
+    merged.microDone = Number.isFinite(merged.microDone) ? merged.microDone : 0;
+    merged.stretchCorrect = Number.isFinite(merged.stretchCorrect) ? merged.stretchCorrect : 0;
+    merged.expertCorrectCount = Number.isFinite(merged.expertCorrectCount) ? merged.expertCorrectCount : 0;
+
+    if (Array.isArray(validDifficulties) && !validDifficulties.includes(merged.selectedDifficulty)) {
+      merged.selectedDifficulty = base.selectedDifficulty || 'easy';
+    }
+
+    const baseHeroes = Array.isArray(base.unlockedHeroes) ? base.unlockedHeroes : [];
+    merged.unlockedHeroes = uniqueStrings([...baseHeroes, ...(Array.isArray(src.unlockedHeroes) ? src.unlockedHeroes : []), merged.heroAvatar], baseHeroes);
+
+    const baseThemes = Array.isArray(base.unlockedThemes) ? base.unlockedThemes : ['sunny'];
+    merged.unlockedThemes = uniqueStrings([...baseThemes, ...(Array.isArray(src.unlockedThemes) ? src.unlockedThemes : [])], baseThemes);
+    if (!merged.unlockedThemes.includes(merged.activeTheme)) {
+      merged.activeTheme = base.activeTheme || 'sunny';
+    }
+
+    merged.dailyChallengeDate = typeof src.dailyChallengeDate === 'string' ? src.dailyChallengeDate : '';
+    merged.dailyChallengeDone = Boolean(src.dailyChallengeDone && merged.dailyChallengeDate === src.dailyChallengeDate);
+
+    return merged;
+  }
+
   global.LearningEngine = {
     DAY_MS,
     REVIEW_INTERVAL_DAYS,
@@ -287,6 +337,7 @@
     confidenceLabel,
     rankWeakTopics,
     buildMicroPlan,
-    parentWeeklyTips
+    parentWeeklyTips,
+    migrateProgressState
   };
 })(window);

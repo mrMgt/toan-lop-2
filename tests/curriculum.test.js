@@ -24,10 +24,16 @@ test('all topics generate complete questions in every difficulty', () => {
         assert.notEqual(question.answer, undefined, `${topic.id}/${difficulty} answer is missing`);
         assert.ok(question.explain, `${topic.id}/${difficulty} explanation is missing`);
         assert.ok(question.hintHtml, `${topic.id}/${difficulty} hint is missing`);
-        assert.ok(['input', 'choice', 'compare', 'truefalse', 'order'].includes(question.type));
+        assert.ok(['input', 'choice', 'compare', 'truefalse', 'order', 'clock-set', 'money-pay'].includes(question.type));
 
         if (question.type === 'input') {
           assert.ok(String(question.answer).trim(), `${topic.id}/${difficulty} input answer is empty`);
+        } else if (question.type === 'clock-set') {
+          assert.match(String(question.answer), /^(1[0-2]|[1-9]):(00|05|[1-5][05])$/);
+          assert.ok(question.stepMinutes > 0);
+        } else if (question.type === 'money-pay') {
+          assert.ok(Number(question.answer) > 0 && question.targetAmount === Number(question.answer));
+          assert.ok(Array.isArray(question.billChoices) && question.billChoices.length >= 3);
         } else if (question.type === 'order') {
           const expected = String(question.answer).split(',');
           assert.equal(new Set(question.choices).size, question.choices.length);
@@ -76,4 +82,19 @@ test('ordering questions are generated as a complete, unique set', () => {
     [...orderingQuestion.choices].sort()
   );
   assert.match(appSource, /session\.orderSelection\.join\(','\)/);
+});
+
+test('treasure mode generates 3 interactive challenges and shop/new controls exist', () => {
+  for (const difficulty of Object.keys(curriculum.DIFF_LABELS)) {
+    const deck = curriculum.generateTreasureQuestions(difficulty);
+    assert.equal(deck.length, 3);
+    deck.forEach((q) => {
+      assert.ok(q.prompt && q.answer && q.explain && q.hintHtml);
+    });
+  }
+  for (const id of ['shopBtn', 'shopModal', 'startTreasureBtn', 'clockSetArea', 'moneyPayArea']) {
+    assert.match(htmlSource, new RegExp(`id="${id}"`));
+  }
+  assert.match(appSource, /unlockBadge\('battle-champion'\)/);
+  assert.match(appSource, /unlockBadge\('shop-collector'\)/);
 });

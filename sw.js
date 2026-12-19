@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vuong-quoc-toan-2-v2';
+const CACHE_NAME = 'vuong-quoc-toan-2-v3';
 const CORE_ASSETS = ['./', 'index.html', 'styles.css', 'audio.js', 'curriculum.js', 'learning.js', 'app.js'];
 
 self.addEventListener('install', (event) => {

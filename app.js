@@ -17,10 +17,16 @@
     TOPICS,
     BADGES,
     MONSTERS,
+    SHOP_HEROES,
+    SHOP_THEMES,
     DIFF_LABELS,
+    renderClockSvg,
+    formatVnd,
+    BILL_STYLES,
     getTowerDifficulty,
     generateQuestion,
-    generateMixedQuestion
+    generateMixedQuestion,
+    generateTreasureQuestions
   } = window.MathCurriculum;
 
   const Sound = window.SoundFX;
@@ -158,7 +164,25 @@
     exportProgressBtn: $('exportProgressBtn'),
     importProgressInput: $('importProgressInput'),
     speakBtn: $('speakBtn'),
-    feedbackTip: $('feedbackTip')
+    feedbackTip: $('feedbackTip'),
+    shopBtn: $('shopBtn'),
+    startTreasureBtn: $('startTreasureBtn'),
+    treasureBtnText: $('treasureBtnText'),
+    clockSetArea: $('clockSetArea'),
+    clockSetVisual: $('clockSetVisual'),
+    clockControls: $('clockControls'),
+    submitClockBtn: $('submitClockBtn'),
+    moneyPayArea: $('moneyPayArea'),
+    moneySelectedTotal: $('moneySelectedTotal'),
+    clearBillsBtn: $('clearBillsBtn'),
+    selectedBillsRow: $('selectedBillsRow'),
+    moneyTray: $('moneyTray'),
+    submitMoneyBtn: $('submitMoneyBtn'),
+    shopModal: $('shopModal'),
+    closeShopBtn: $('closeShopBtn'),
+    shopStarsBalance: $('shopStarsBalance'),
+    shopHeroesGrid: $('shopHeroesGrid'),
+    shopThemesGrid: $('shopThemesGrid')
   };
 
   /* -------------------- STATE MANAGEMENT -------------------- */
@@ -199,25 +223,19 @@
       dailyLog: {},
       confidence: { answered: 0, stretch: 0, afterWrong: 0, afterWrongCorrect: 0, hintUsed: 0 },
       microDone: 0,
-      stretchCorrect: 0
+      stretchCorrect: 0,
+      unlockedHeroes: SHOP_HEROES.filter((h) => h.price === 0).map((h) => h.id),
+      unlockedThemes: SHOP_THEMES.filter((t) => t.price === 0).map((t) => t.id),
+      activeTheme: 'sunny',
+      dailyChallengeDate: '',
+      dailyChallengeDone: false
     };
   }
 
   function normalizeState(parsed) {
     const base = createDefaultState();
-    const merged = Object.assign({}, base, parsed);
-    merged.topicStats = Object.assign({}, base.topicStats, parsed.topicStats || {});
-    merged.unlockedBadges = Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [];
-    merged.mistakesQueue = Array.isArray(parsed.mistakesQueue) ? parsed.mistakesQueue : [];
-    merged.mistakeTypes = parsed.mistakeTypes && typeof parsed.mistakeTypes === 'object' ? parsed.mistakeTypes : {};
-    merged.dailyLog = parsed.dailyLog && typeof parsed.dailyLog === 'object' ? parsed.dailyLog : {};
-    merged.confidence = Object.assign({}, base.confidence, parsed.confidence || {});
-    merged.gentleMode = parsed.gentleMode === undefined ? true : Boolean(parsed.gentleMode);
-    merged.microDone = Number.isFinite(merged.microDone) ? merged.microDone : 0;
-    merged.stretchCorrect = Number.isFinite(merged.stretchCorrect) ? merged.stretchCorrect : 0;
-    if (!DIFFICULTY_ORDER.includes(merged.selectedDifficulty)) merged.selectedDifficulty = 'easy';
-    merged.expertCorrectCount = Number.isFinite(merged.expertCorrectCount) ? merged.expertCorrectCount : 0;
-    return syncDailyRollover(merged);
+    const migrated = Learn.migrateProgressState(parsed, base, DIFFICULTY_ORDER);
+    return syncDailyRollover(migrated);
   }
 
   function loadState() {
@@ -245,6 +263,7 @@
       st.dailyQuestProgress = 0;
       st.dailyQuestDate = today;
       st.dailyQuestClaimed = false;
+      st.dailyChallengeDone = false;
       st.lastActiveDate = today;
     }
     return st;
@@ -296,12 +315,21 @@
     els.soundToggleBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
   }
 
+  function applyTheme() {
+    document.body.dataset.theme = state.activeTheme || 'sunny';
+  }
+
   function renderHome() {
     syncDailyRollover(state);
+    applyTheme();
     renderTopbar();
 
     els.greetingBadge.textContent = getGreetingText();
     els.speedBestScore.textContent = state.speedBestScore;
+    const treasureClaimedToday = state.dailyChallengeDate === getTodayStr() && state.dailyChallengeDone;
+    els.treasureBtnText.textContent = treasureClaimedToday
+      ? 'Rương Kho Báu Hôm Nay (Đã nhận · Chơi lại)'
+      : 'Rương Kho Báu Hôm Nay (+30 ⭐)';
 
     // Review mistakes button
     const mCount = state.mistakesQueue.length;
@@ -459,9 +487,11 @@
     const difficulty = state.selectedDifficulty;
     const gentle = Boolean(state.gentleMode);
     const reviewDeck = mode === 'mistakes' ? getReviewDeck(10) : [];
+    const treasureDeck = mode === 'treasure' ? generateTreasureQuestions(difficulty) : [];
     let totalQuestions = 999;
     if (mode === 'practice') totalQuestions = 10;
     else if (mode === 'micro') totalQuestions = MICRO_QUESTIONS;
+    else if (mode === 'treasure') totalQuestions = treasureDeck.length;
     else if (mode === 'tower') totalQuestions = TOWER_FLOORS * QUESTIONS_PER_FLOOR;
     else if (mode === 'mistakes') totalQuestions = reviewDeck.length;
     else if (mode === 'speed' && gentle) totalQuestions = GENTLE_SPEED_QUESTIONS;
@@ -504,6 +534,9 @@
       answered: false,
       newBadges: [],
       mistakesDeck: reviewDeck,
+      treasureDeck,
+      clockTime: { hour: 12, minute: 0 },
+      selectedBills: [],
       gentle,
       currentDifficulty: difficulty,
       recentResults: [],
@@ -560,6 +593,11 @@
       els.progressWrap.classList.remove('hidden');
       els.timerWrap.classList.add('hidden');
       els.battleArena.classList.add('hidden');
+    } else if (mode === 'treasure') {
+      els.playModeTitle.textContent = '🏴‍☠️ Rương Kho Báu Hôm Nay';
+      els.progressWrap.classList.remove('hidden');
+      els.timerWrap.classList.add('hidden');
+      els.battleArena.classList.add('hidden');
     }
 
     showView('play');
@@ -600,7 +638,7 @@
   function loadNextQuestion() {
     if (!session) return;
 
-    const finiteModes = ['practice', 'tower', 'micro'];
+    const finiteModes = ['practice', 'tower', 'micro', 'treasure'];
     if (finiteModes.includes(session.mode) && session.currentIndex >= session.totalQuestions) {
       finishSession(true);
       return;
@@ -619,6 +657,8 @@
     session.currentStep = null;
     if (session.mode === 'mistakes') {
       q = session.mistakesDeck[session.currentIndex];
+    } else if (session.mode === 'treasure') {
+      q = session.treasureDeck[session.currentIndex];
     } else if (session.mode === 'practice') {
       q = generateQuestion(session.topicId, session.currentDifficulty, genOptions);
     } else if (session.mode === 'micro') {
@@ -655,7 +695,7 @@
     }
 
     // Update progress bar
-    const showsProgress = ['practice', 'mistakes', 'tower', 'micro'].includes(session.mode) || (session.mode === 'speed' && session.gentle);
+    const showsProgress = ['practice', 'mistakes', 'tower', 'micro', 'treasure'].includes(session.mode) || (session.mode === 'speed' && session.gentle);
     if (showsProgress) {
       const total = session.mode === 'mistakes' ? session.mistakesDeck.length : session.totalQuestions;
       els.sessionProgressFill.style.width = `${(session.currentIndex / total) * 100}%`;
@@ -693,6 +733,8 @@
     els.hintContent.innerHTML = q.hintHtml || 'Bé hãy đọc kỹ đề bài và tính cẩn thận từng bước nhé!';
 
     // Render answer area
+    els.clockSetArea.classList.add('hidden');
+    els.moneyPayArea.classList.add('hidden');
     if (q.type === 'input') {
       els.choicesGrid.classList.add('hidden');
       els.choicesGrid.innerHTML = '';
@@ -707,6 +749,41 @@
         els.answerUnitLabel.classList.add('hidden');
       }
       setTimeout(() => els.numericAnswerInput.focus(), 40);
+    } else if (q.type === 'clock-set') {
+      els.choicesGrid.classList.add('hidden');
+      els.choicesGrid.innerHTML = '';
+      els.inputAnswerArea.classList.add('hidden');
+      els.clockSetArea.classList.remove('hidden');
+      const [hStr, mStr] = String(q.initialTime || '12:00').split(':');
+      session.clockTime = {
+        hour: Math.min(12, Math.max(1, Number(hStr) || 12)),
+        minute: Number(mStr) || 0
+      };
+      const step = q.stepMinutes || 15;
+      els.clockControls.innerHTML = `
+        <button type="button" class="clock-ctrl-btn" data-delta="-60">⏪ -1 giờ</button>
+        <button type="button" class="clock-ctrl-btn" data-delta="60">+1 giờ ⏩</button>
+        <button type="button" class="clock-ctrl-btn" data-delta="${-step}">◀️ -${step} phút</button>
+        <button type="button" class="clock-ctrl-btn" data-delta="${step}">+${step} phút ▶️</button>
+      `;
+      els.submitClockBtn.disabled = false;
+      renderInteractiveClock();
+    } else if (q.type === 'money-pay') {
+      els.choicesGrid.classList.add('hidden');
+      els.choicesGrid.innerHTML = '';
+      els.inputAnswerArea.classList.add('hidden');
+      els.moneyPayArea.classList.remove('hidden');
+      session.selectedBills = [];
+      const bills = q.billChoices && q.billChoices.length ? q.billChoices : [1000, 2000, 5000, 10000];
+      els.moneyTray.innerHTML = bills
+        .map(
+          (val) =>
+            `<button type="button" class="money-bill-btn" data-bill="${val}" style="${BILL_STYLES[val] || ''}">+ ${formatVnd(val)}</button>`
+        )
+        .join('');
+      els.clearBillsBtn.disabled = false;
+      els.submitMoneyBtn.disabled = false;
+      renderMoneyWallet();
     } else {
       els.inputAnswerArea.classList.add('hidden');
       els.choicesGrid.classList.remove('hidden');
@@ -722,6 +799,49 @@
         )
         .join('');
     }
+  }
+
+  function renderInteractiveClock() {
+    if (!session) return;
+    const { hour, minute } = session.clockTime;
+    els.clockSetVisual.innerHTML = renderClockSvg(hour, minute);
+  }
+
+  function shiftInteractiveClock(deltaMinutes) {
+    if (!session || session.answered) return;
+    const curTotal = (session.clockTime.hour % 12) * 60 + session.clockTime.minute;
+    const nextTotal = ((curTotal + deltaMinutes) % 720 + 720) % 720;
+    const nextHour = Math.floor(nextTotal / 60) || 12;
+    const nextMin = nextTotal % 60;
+    session.clockTime = { hour: nextHour, minute: nextMin };
+    renderInteractiveClock();
+  }
+
+  function renderMoneyWallet() {
+    if (!session) return;
+    const total = session.selectedBills.reduce((s, v) => s + v, 0);
+    els.moneySelectedTotal.textContent = formatVnd(total);
+    if (session.selectedBills.length === 0) {
+      els.selectedBillsRow.innerHTML = '<span class="money-empty-hint">Chạm vào tờ tiền bên dưới để bỏ vào ví...</span>';
+      return;
+    }
+    els.selectedBillsRow.innerHTML = session.selectedBills
+      .map(
+        (val, idx) =>
+          `<button type="button" class="money-bill-btn" data-remove-idx="${idx}" title="Bấm để bỏ tờ này" style="${BILL_STYLES[val] || ''}">💵 ${formatVnd(val)} ✕</button>`
+      )
+      .join('');
+  }
+
+  function formatDisplayAnswer(q) {
+    if (q.type === 'clock-set') {
+      const [h, m] = String(q.answer).split(':');
+      return Number(m) === 0 ? `${h} giờ đúng` : `${h} giờ ${Number(m)} phút`;
+    }
+    if (q.type === 'money-pay') {
+      return formatVnd(Number(q.answer) || 0);
+    }
+    return q.answer;
   }
 
   /* -------------------- ANSWER EVALUATION -------------------- */
@@ -771,8 +891,19 @@
       }
     }
 
-    // Highlight choices
-    if (q.type !== 'input') {
+    // Highlight / disable answer controls
+    if (q.type === 'input') {
+      els.numericAnswerInput.disabled = true;
+      els.submitNumericBtn.disabled = true;
+    } else if (q.type === 'clock-set') {
+      els.clockControls.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      els.submitClockBtn.disabled = true;
+    } else if (q.type === 'money-pay') {
+      els.moneyTray.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      els.selectedBillsRow.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      els.clearBillsBtn.disabled = true;
+      els.submitMoneyBtn.disabled = true;
+    } else {
       els.choicesGrid.querySelectorAll('.choice-btn').forEach((btn) => {
         btn.disabled = true;
         const text = btn.querySelector('.choice-text').textContent.trim();
@@ -786,9 +917,6 @@
           btn.classList.add('wrong');
         }
       });
-    } else {
-      els.numericAnswerInput.disabled = true;
-      els.submitNumericBtn.disabled = true;
     }
 
     if (isCorrect) {
@@ -933,7 +1061,7 @@
 
       els.nextQuestionBtn.classList.remove('hidden');
       els.feedbackBanner.className = 'feedback-banner error';
-      els.feedbackTitle.textContent = `${pickOne(ENCOURAGE_WRONG)} Đáp án đúng là: ${q.answer}`;
+      els.feedbackTitle.textContent = `${pickOne(ENCOURAGE_WRONG)} Đáp án đúng là: ${formatDisplayAnswer(q)}`;
       els.feedbackExplain.textContent = q.explain;
       showFeedbackTip([mistakeTip, adaptNote].filter(Boolean).join(' '));
 
@@ -975,9 +1103,13 @@
 
     if (session.mode === 'battle') {
       if (isVictory) {
+        const defeatedStage = session.monster.stage;
         grantReward(25, 50);
         state.battleStage = (state.battleStage % MONSTERS.length) + 1;
         unlockBadge('monster-slayer');
+        if (defeatedStage === MONSTERS.length) {
+          unlockBadge('battle-champion');
+        }
         Sound.playVictory();
         launchConfetti(120);
         els.summaryTrophy.textContent = '🏆';
@@ -1022,6 +1154,22 @@
       els.summaryTrophy.textContent = '🗼';
       els.summaryTitle.textContent = 'Chinh Phục Thành Công 10 Tầng!';
       els.summarySubtitle.textContent = `Bé đã vượt qua ${session.attempts} câu hỏi nhiều chủ đề và nhận thêm 30 ⭐!`;
+    } else if (session.mode === 'treasure') {
+      const today = getTodayStr();
+      const firstToday = state.dailyChallengeDate !== today || !state.dailyChallengeDone;
+      if (firstToday) {
+        state.dailyChallengeDate = today;
+        state.dailyChallengeDone = true;
+        session.starsEarned += 30;
+        grantReward(30, 30);
+      }
+      Sound.playVictory();
+      launchConfetti(100);
+      els.summaryTrophy.textContent = '🏴‍☠️';
+      els.summaryTitle.textContent = firstToday ? 'Mở Rương Kho Báu Thành Công!' : 'Hoàn Thành Thử Thách Kho Báu!';
+      els.summarySubtitle.textContent = firstToday
+        ? `Bé đã giải trọn 3 thử thách đặc biệt hôm nay và nhận +30 ⭐ kho báu!`
+        : `Bé đã luyện lại 3 thử thách đặc biệt hôm nay (${session.correctCount}/${session.attempts} câu đúng)!`;
     } else {
       if (accuracy >= 70) {
         Sound.playVictory();
@@ -1056,7 +1204,7 @@
       els.newBadgesEarned.classList.add('hidden');
     }
 
-    if (['practice', 'mistakes', 'tower', 'micro'].includes(session.mode) || (session.mode === 'speed' && session.gentle)) {
+    if (['practice', 'mistakes', 'tower', 'micro', 'treasure'].includes(session.mode) || (session.mode === 'speed' && session.gentle)) {
       els.sessionProgressFill.style.width = '100%';
     }
 
@@ -1190,6 +1338,7 @@
       if (!window.confirm('Tiến độ hiện tại sẽ được thay bằng tiến độ trong tệp. Bạn chắc chứ?')) return;
       state = normalizeState(parsed);
       Sound.setEnabled(state.soundEnabled);
+      applyTheme();
       saveState();
       renderHome();
       renderParentReport();
@@ -1209,9 +1358,13 @@
   function openProfileModal() {
     Sound.playClick();
     els.studentNameInput.value = state.playerName;
-    document.querySelectorAll('.hero-option').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.hero === state.heroAvatar);
-    });
+    const ownedHeroes = SHOP_HEROES.filter((h) => state.unlockedHeroes.includes(h.id));
+    els.heroSelector.innerHTML = ownedHeroes
+      .map(
+        (h) =>
+          `<button type="button" class="hero-option ${h.id === state.heroAvatar ? 'active' : ''}" data-hero="${h.id}">${h.id} ${h.name}</button>`
+      )
+      .join('');
 
     els.topicStatsList.innerHTML = TOPICS.map((t) => {
       const st = state.topicStats[t.id] || { attempts: 0, correct: 0 };
@@ -1227,6 +1380,98 @@
     }).join('');
 
     els.profileModal.classList.remove('hidden');
+  }
+
+  /* -------------------- SHOP MODAL (CỬA HÀNG ĐỔI SAO) -------------------- */
+  function renderShopModal() {
+    els.shopStarsBalance.textContent = state.totalStars;
+
+    els.shopHeroesGrid.innerHTML = SHOP_HEROES.map((hero) => {
+      const owned = state.unlockedHeroes.includes(hero.id);
+      const active = state.heroAvatar === hero.id;
+      const statusText = active ? '✅ Đang đồng hành' : owned ? 'Đã sở hữu · Chọn' : `⭐ ${hero.price} sao`;
+      return `
+        <button type="button" class="shop-item ${active ? 'active' : ''}" data-shop-hero="${hero.id}">
+          <span class="shop-item-emoji">${hero.id}</span>
+          <span class="shop-item-info">
+            <strong>${hero.name}</strong>
+            <small>${statusText}</small>
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    els.shopThemesGrid.innerHTML = SHOP_THEMES.map((theme) => {
+      const owned = state.unlockedThemes.includes(theme.id);
+      const active = state.activeTheme === theme.id;
+      const statusText = active ? '✅ Đang dùng' : owned ? 'Đã sở hữu · Áp dụng' : `⭐ ${theme.price} sao`;
+      return `
+        <button type="button" class="shop-item ${active ? 'active' : ''}" data-shop-theme="${theme.id}">
+          <span class="shop-item-emoji">${theme.icon}</span>
+          <span class="shop-item-info">
+            <strong>${theme.name}</strong>
+            <small>${statusText}</small>
+          </span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function openShopModal() {
+    Sound.playClick();
+    renderShopModal();
+    els.shopModal.classList.remove('hidden');
+  }
+
+  function buyOrSelectHero(heroId) {
+    const hero = SHOP_HEROES.find((h) => h.id === heroId);
+    if (!hero) return;
+    if (!state.unlockedHeroes.includes(heroId)) {
+      if (state.totalStars < hero.price) {
+        Sound.playWrong();
+        window.alert(`Bé cần thêm ${hero.price - state.totalStars} ⭐ nữa để mở khóa ${hero.name}!`);
+        return;
+      }
+      state.totalStars -= hero.price;
+      state.unlockedHeroes.push(heroId);
+      unlockBadge('shop-collector');
+      Sound.playVictory();
+      launchConfetti(60);
+    } else {
+      Sound.playClick();
+    }
+    state.heroAvatar = heroId;
+    checkAllBadges();
+    saveState();
+    renderTopbar();
+    renderHome();
+    renderShopModal();
+  }
+
+  function buyOrSelectTheme(themeId) {
+    const theme = SHOP_THEMES.find((t) => t.id === themeId);
+    if (!theme) return;
+    if (!state.unlockedThemes.includes(themeId)) {
+      if (state.totalStars < theme.price) {
+        Sound.playWrong();
+        window.alert(`Bé cần thêm ${theme.price - state.totalStars} ⭐ nữa để mở khóa "${theme.name}"!`);
+        return;
+      }
+      state.totalStars -= theme.price;
+      state.unlockedThemes.push(themeId);
+      unlockBadge('shop-collector');
+      Sound.playVictory();
+      launchConfetti(60);
+    } else {
+      Sound.playClick();
+    }
+    state.activeTheme = themeId;
+    applyTheme();
+    checkAllBadges();
+    saveState();
+    renderTopbar();
+    renderHome();
+    renderShopModal();
   }
 
   /* -------------------- SCRATCHPAD (Bảng nháp vẽ tay) -------------------- */
@@ -1410,6 +1655,7 @@
   });
 
   els.quickAdventureBtn.addEventListener('click', () => startSession({ mode: 'battle' }));
+  els.startTreasureBtn.addEventListener('click', () => startSession({ mode: 'treasure' }));
   els.startBattleCard.addEventListener('click', () => startSession({ mode: 'battle' }));
   els.startSpeedCard.addEventListener('click', () => startSession({ mode: 'speed' }));
   els.startTowerCard.addEventListener('click', () => startSession({ mode: 'tower' }));
@@ -1495,6 +1741,55 @@
     els.numericAnswerInput.focus();
   });
 
+  // Interactive Clock controls
+  els.clockControls.addEventListener('click', (e) => {
+    const btn = e.target.closest('.clock-ctrl-btn');
+    if (!btn || btn.disabled || !session || session.answered) return;
+    Sound.playClick();
+    shiftInteractiveClock(Number(btn.dataset.delta) || 0);
+  });
+
+  els.submitClockBtn.addEventListener('click', () => {
+    if (!session || session.answered) return;
+    const { hour, minute } = session.clockTime;
+    submitAnswer(`${hour}:${String(minute).padStart(2, '0')}`);
+  });
+
+  // Interactive Money tray & wallet
+  els.moneyTray.addEventListener('click', (e) => {
+    const btn = e.target.closest('.money-bill-btn');
+    if (!btn || btn.disabled || !session || session.answered) return;
+    if (session.selectedBills.length >= 12) return;
+    Sound.playClick();
+    session.selectedBills.push(Number(btn.dataset.bill));
+    renderMoneyWallet();
+  });
+
+  els.selectedBillsRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.money-bill-btn');
+    if (!btn || btn.disabled || !session || session.answered) return;
+    Sound.playClick();
+    const idx = Number(btn.dataset.removeIdx);
+    if (Number.isInteger(idx) && idx >= 0 && idx < session.selectedBills.length) {
+      session.selectedBills.splice(idx, 1);
+      renderMoneyWallet();
+    }
+  });
+
+  els.clearBillsBtn.addEventListener('click', () => {
+    if (!session || session.answered) return;
+    Sound.playClick();
+    session.selectedBills = [];
+    renderMoneyWallet();
+  });
+
+  els.submitMoneyBtn.addEventListener('click', () => {
+    if (!session || session.answered) return;
+    const total = session.selectedBills.reduce((s, v) => s + v, 0);
+    if (total <= 0) return;
+    submitAnswer(String(total));
+  });
+
   els.nextQuestionBtn.addEventListener('click', () => {
     Sound.playClick();
     advanceQuestion();
@@ -1503,7 +1798,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     if (!els.playView.classList.contains('active')) return;
-    if (!els.summaryModal.classList.contains('hidden') || !els.profileModal.classList.contains('hidden') || !els.parentModal.classList.contains('hidden')) return;
+    if (!els.summaryModal.classList.contains('hidden') || !els.profileModal.classList.contains('hidden') || !els.parentModal.classList.contains('hidden') || !els.shopModal.classList.contains('hidden')) return;
     if (session && session.answered && !els.nextQuestionBtn.classList.contains('hidden')) {
       e.preventDefault();
       Sound.playClick();
@@ -1555,6 +1850,20 @@
     Sound.playClick();
     els.summaryModal.classList.add('hidden');
     showView('home');
+  });
+
+  // Shop modal actions
+  els.shopBtn.addEventListener('click', openShopModal);
+  els.closeShopBtn.addEventListener('click', () => {
+    els.shopModal.classList.add('hidden');
+  });
+  els.shopHeroesGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-shop-hero]');
+    if (btn) buyOrSelectHero(btn.dataset.shopHero);
+  });
+  els.shopThemesGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-shop-theme]');
+    if (btn) buyOrSelectTheme(btn.dataset.shopTheme);
   });
 
   // Profile modal actions
